@@ -44,6 +44,18 @@ Set when Juo sends the upcoming renewal event before each renewal. The default i
 
 The events trigger Juo's renewal notifications and are sent to [Klaviyo](/klaviyo-integration) and [Customer.io](/customerio-integration) when connected.
 
+### Long-term plans
+
+Subscriptions billed every 6 months or longer, such as every 6 months, every 26 weeks or every year, get one extra **Subscription renewal** email before each renewal. Juo sends it on top of your own reminders, and you can't turn it off.
+
+The **Long-term plans** row appears only while your store has a selling plan or a live subscription billed every 6 months or longer. In it, set how many days before each renewal the reminder goes out, from 30 to 90 (the default is 30), and optionally a label.
+
+How Juo sends it:
+
+- It's sent by email only, and only while the **Subscription renewal** email is on in [Notifications](/notifications). SMS, Klaviyo, HubSpot and Customer.io don't receive it.
+- If one of your other reminders already goes out on the same day, Juo skips the long-term plan reminder, so the subscriber gets one email that day.
+- Juo never sends it late. If its date has already passed by more than 24 hours, for example for a renewal moved closer, that cycle has no long-term plan reminder.
+
 ## Quick actions
 
 Set how long one-click links in emails stay valid, such as skip, pause or add product links. The default is 3 days. Keep it at 30 days or less for security.

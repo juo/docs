@@ -49,12 +49,12 @@ Some text can also be edited **directly in the preview**. Click the text in the 
 
 ### Block conditions
 
-Add conditions to a block to show it only to some subscribers. For example, show a welcome banner only on a subscription's first order, or a loyalty offer to customers who have spent more than a set amount.
+Add conditions to a block to show it only on some days or to some subscribers. For example, show a welcome banner only on a subscription's first order, a loyalty offer to customers who have spent more than a set amount, or a seasonal campaign tile only between two days.
 
 1. Select a top-level block on the page. Blocks nested inside another block don't have conditions; add the condition to the block that contains them.
 2. In the **Controls** tab, find **Conditions** and click **Add**.
 3. Under **Show when the**, pick a field, an operator and a value.
-4. To combine conditions, click **Add condition**. Each extra row reads **and the**, and the block shows only when all conditions are met.
+4. To combine conditions, click **Add condition**. With two or more conditions, choose **When all conditions are met** or **When any condition is met** above them. Each extra row then reads **and the** or **or the**.
 5. **Publish** to make the conditions live.
 
 | Field                           | What it compares                                                                                                          |
@@ -67,12 +67,15 @@ Add conditions to a block to show it only to some subscribers. For example, show
 | **payment method**              | **Card**, **PayPal**, **Shop Pay**, **SEPA Direct Debit**, **BLIK**, **Recurring BLIK**, **MB WAY** or **Bacs Direct Debit**. |
 | **customer's number of orders** | Every order the customer placed, not only this subscription's.                                                            |
 | **customer's total spend**      | The sum of all the customer's order totals.                                                                               |
+| **date**                        | Today's date, compared with a day you pick.                                                                               |
 
-Number fields use **is equal to**, **is not equal to**, **is higher than**, **is at least**, **is lower than** or **is at most**. Status and payment method use **is** or **is not**.
+Number fields use **is equal to**, **is not equal to**, **is higher than**, **is at least**, **is lower than** or **is at most**. Status and payment method use **is** or **is not**. Date uses **is on or after**, **is on or before**, **is before** or **is after**.
+
+The picked day counts as a whole day, from midnight to midnight in your shop's time zone, so the block appears and disappears at the same moment for every shopper. To show a block between two days, add two date conditions with **When all conditions are met**: **is on or after** the first day and **is on or before** the last day. To bring back another block outside those days, give it **is before** the first day and **is after** the last day with **When any condition is met**. If no day meets all of a block's date conditions, the Editor warns that the block is never shown.
 
 To remove a condition, click the remove icon next to it. Blocks without conditions are always shown. If a block has a condition set outside the Editor, the section reads "Shown when a condition set outside the editor is met." Click **Remove** to clear it.
 
-The Customer Portal checks each condition against the subscription the customer is viewing and the signed-in customer. A condition that can't be answered on a page passes, while the other conditions still apply. For example, on the Login page or the subscriptions list there is no subscription to check, so subscription conditions don't hide the block there.
+The Customer Portal checks each condition against the subscription the customer is viewing and the signed-in customer. A condition that can't be answered on a page passes. With **When all conditions are met**, the other conditions still apply; with **When any condition is met**, the block is shown. For example, on the Login page or the subscriptions list there is no subscription to check, so subscription conditions don't hide the block there.
 
 In the Editor preview, a block hidden by a condition stays on the page, dimmed with a dashed outline and a **Hidden by condition** badge, so you can still select and edit it. Turn off **Show hidden blocks** under **Live data** to preview the page exactly as the selected preview customer sees it. The Editor remembers this choice in your browser.
 

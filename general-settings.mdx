@@ -57,7 +57,50 @@ Either way, a stored pickup point is kept when the subscription moves to another
 
 ## Tags
 
-Define tags Juo writes to Shopify **orders** and **customers** (for example first order vs recurring, active vs canceled). Changes apply to upcoming orders only. Cycle and reference prefixes get an automatic index suffix.
+Juo adds tags to Shopify **orders** and **customers** so you can segment them in Shopify, Flow, your fulfillment tools or your ERP. Every tag has a default, and you can rename any of them under **Settings** > **General** > **Tags**. Use **Reset all** to restore the defaults of a group.
+
+Tag labels can't be empty. Changes apply to upcoming orders and customer updates only. Tags Juo already added keep their old label.
+
+### Order tags
+
+Juo adds these tags to the Shopify order created for a subscription.
+
+| Setting | Default tag | When Juo adds it |
+| --- | --- | --- |
+| Each subscription order | `subscription` | Every order created by a subscription: the first order, renewals and instant orders. |
+| First subscription order only | `subscription_start` | The order a customer places when they start a subscription. |
+| Subscription recurring orders | `subscription_recurring_order` | Every renewal order, but not the first order. |
+| Each renewal within a subscription | `subscription_order_` | Every subscription order. Juo adds the cycle number to the end, for example `subscription_order_1` on the first order and `subscription_order_2` on the first renewal. |
+| Unique ID for each subscription | `subscription_` | Every subscription order. Juo adds the subscription's reference number to the end, for example `subscription_1042`. An order that covers merged subscriptions carries the reference of each one. |
+| Each box order | `products_box` | Orders for a box product (Build-a-box, Dynamic box or Curated box). |
+
+A typical first order carries `subscription`, `subscription_start`, `subscription_order_1` and `subscription_1042`. A renewal carries `subscription`, `subscription_recurring_order`, `subscription_order_2` and `subscription_1042`.
+
+<Note>
+  The two prefix settings, **Each renewal within a subscription** and **Unique ID for each subscription**, get their number added automatically. Keep each prefix distinctive, because Juo uses the cycle prefix to recognize orders that already belong to a subscription.
+</Note>
+
+### Customer tags
+
+Juo keeps these tags on the Shopify customer up to date as their subscriptions change. When a customer's status changes, Juo removes the old tag and adds the new one.
+
+**Subscription status.** A customer gets one status tag. If they have an active subscription, that one decides the tag. Otherwise Juo uses the status of their most recently updated subscription.
+
+| Setting | Default tag | When Juo adds it |
+| --- | --- | --- |
+| Customer with active subscription | `active_subscriber` | The customer has an active subscription. |
+| Customer with paused subscription | `paused_subscriber` | The subscription is paused. |
+| Customer with cancelled subscription | `cancelled_subscriber` | The subscription is cancelled. |
+| Customer with failed subscription | `failed_subscriber` | The subscription failed, for example after payment retries ran out. |
+| Customer with expired subscription | `expired_subscriber` | The subscription reached its end. |
+
+**Subscriber stage.** Juo adds these tags only to customers with an active subscription.
+
+| Setting | Default tag | When Juo adds it |
+| --- | --- | --- |
+| Customers with only first subscription order | `new_subscriber` | The customer is active and hasn't renewed yet. |
+| Customer with renewed subscription | `recurring_subscriber` | The customer has an active subscription that has renewed at least once. |
+| Customer with at least 2 subscriptions | `returning_subscriber` | The customer is active again after having been an active subscriber before. |
 
 ## Copy initial order attributes
 

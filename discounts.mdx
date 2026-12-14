@@ -19,6 +19,8 @@ As part of the **Subscribe & save** experience, these discounts are set individu
 2. Fixed amount (in store currency)
 3. Set price (manually define the product price for subscribers)
 
+A **Set price** applies to every variant you assign to the purchase option. To charge different prices, create a purchase option for each price. Shopify converts the price for other markets and uses it instead of market price lists.
+
 You can also configure a **Variable discount** that changes after a defined number of cycles. This is useful for offering an introductory price or rewarding long-term subscribers.
 
 <div align="center">
@@ -87,7 +89,7 @@ Shopify’s discount codes and automatic discounts natively support subscription
   />
 </div>
 
-You can choose whether the discount applies only to the first payment or to a defined number of recurring charges.
+You can choose whether the discount applies only to the first payment or to a defined number of recurring charges. If the discount is used at checkout, the first order counts as the first payment, so a limit of 2 payments covers the first order and one renewal. A discount added later counts renewals only.
 
 If a subscriber redeems a code in the Juo Customer Portal, **Limit discount to the first payment** applies it to their next renewal. To discount several renewals, choose **Limit discount to multiple recurring payments** and enter the number of renewals. For a step-by-step setup, see [One-time discount codes](/one-time-discount-codes).
 

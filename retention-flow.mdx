@@ -19,6 +19,10 @@ Go to **Settings** → **Retention and acquisition** in Juo. The same page is al
 
 Set how long Juo keeps retrying a failed payment before the subscription changes to **Failed**. The period starts from the first billing attempt. The default is 1 month.
 
+Without a **Payment failed** workflow, Juo spaces retries further apart each time. With the default period, that's six retries, about 1, 4, 10, 17, 27 and 30 days after the renewal date. If the subscription has a backup payment method, Juo can try it sooner.
+
+When a subscriber edits the card already on the subscription, it's charged at the next scheduled retry. If they add a new card and select **Use**, the renewal is retried with it shortly after. Subscribers can also select **Retry now** in the Customer Portal.
+
 For your own retry schedule, emails or actions after a failed payment, use a workflow with the [Payment failed](/workflows/triggers#system-initiated) trigger. See [dunning](/glossary/dunning) for how failed payment recovery works.
 
 ## Cancellation flow

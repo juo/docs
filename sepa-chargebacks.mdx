@@ -5,6 +5,7 @@ keywords:
   - "SEPA chargeback"
   - "chargeback recovery"
   - "AM04"
+  - "MD06"
   - "insufficient funds"
   - "SEPA dunning"
   - "Klaviyo"
@@ -30,7 +31,7 @@ With **Enable chargeback dunning flow** on, chargebacks with a reason you select
 
 Build a Klaviyo flow triggered by **Chargeback Subscription** that asks the customer to complete the payment. See the [Klaviyo integration](/klaviyo-integration).
 
-If the customer asked their bank for the refund, consider whether to ask them to pay again.
+Chargebacks the customer requested from their bank (reason MD06) start the recovery flow only if you select **Refund Requested By End Customer (MD06)** in **Chargeback reasons**. It's off by default.
 
 ## Automatic retries for insufficient funds
 

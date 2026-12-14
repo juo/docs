@@ -45,9 +45,16 @@ To define the first cycle, click on “Add new step” and select the right prod
 
 Once the first step is defined, you can go ahead and define the following steps in the same manner.
 
+<Note>
+  If the parent product is also in the first cycle, the first order holds it twice: the paid line and a copy at 100% off. **Fulfill parent product automatically** marks the paid line as fulfilled, so only one ships, but stock still goes down for both. To avoid that, use a separate parent product that doesn't track inventory or require shipping.
+</Note>
+
 <Frame caption="Choose the products that should be sent with each cycle">
-  ![Custom workflow setup -
-  Cycles](https://cdn.juo.io/content-uploads/dynamic_box_cycles_ad12505f78.png)
+  <img
+    src="https://cdn.juo.io/content-uploads/dynamic_box_cycles_ad12505f78.png"
+    alt="Custom workflow setup -
+Cycles"
+  />
 </Frame>
 
 ## Add conditions
@@ -63,8 +70,11 @@ If you’re tagging your subscribers based on their loyalty, or characteristics,
 You can add or remove certain products into / from a cycle, depending on the time of the year. E.g. you can remove Vit D from your customers’ boxes in the summer months.
 
 <Frame caption="Choose the conditions under which the products should be sent">
-  ![Custom workflow setup -
-  Conditions](https://cdn.juo.io/content-uploads/dynamic_box_conditions_31372708ff.png)
+  <img
+    src="https://cdn.juo.io/content-uploads/dynamic_box_conditions_31372708ff.png"
+    alt="Custom workflow setup -
+Conditions"
+  />
 </Frame>
 
 ## Add rules
@@ -77,7 +87,7 @@ You can choose and add any product from your inventory as a free gift added to y
 
 - #### Add discount
 
-You can add an additional discount after a number of cycles is completed. The discount can be flat or percentage.
+You can add an additional discount after a number of cycles is completed. The discount can be flat or percentage. A flat discount is one amount per order, never more than the products it applies to are worth, and it doesn't change when products are added or removed. A percentage discount changes with the value of those products.
 
 - #### Add free shipping
 
@@ -88,13 +98,18 @@ You can add free shipping to a selected cycle as well.
 Change the subscription delivery frequency. Effective **after** the selected cycle.
 
 <Frame caption="Add rules for applying additional benefits for your subscribers">
-  ![Custom workflow setup -
-  Rules](https://cdn.juo.io/content-uploads/dynamic_box_rules_b8005287e7.png)
+  <img
+    src="https://cdn.juo.io/content-uploads/dynamic_box_rules_b8005287e7.png"
+    alt="Custom workflow setup -
+Rules"
+  />
 </Frame>
 
 - #### Send email
 
 You can send an email along with the subscription renewal.
+
+Changed rules also apply to existing subscriptions, from the next cycle Juo processes. To apply them to the current cycle, select the subscriptions and run **Schedule** → **Refresh cycle** in [Bulk actions](/bulk-actions).
 
 ## Cycle settings
 

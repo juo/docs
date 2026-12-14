@@ -15,11 +15,19 @@ Bulk actions let you change many subscriptions in one go from the Admin Panel. U
 
 While the job runs, a progress bar and live log appear in the sidebar. When it finishes, you can **Download log** to review what succeeded, was skipped, or failed.
 
-Large selections can take several minutes. You can close the sidebar and reopen the job later from the **Activity log** if needed.
+Juo processes subscriptions one after another, so the time a bulk action takes grows with the selection. See [Large selections](#large-selections).
 
 <Frame>
 ![](https://cdn.juo.io/content-uploads/Screenshot_2025_03_03_at_16_55_00_0cfef9dd54.png)
 </Frame>
+
+## Large selections
+
+Each subscription gets the change when Juo processes it, so during a large run some subscriptions are updated and others aren't yet.
+
+- **Start early.** Run large actions well before they need to take effect, such as a day before a campaign.
+- **Test first.** Run the action on a small selection and check the result before you run it on everything.
+- **Track progress.** Follow the progress bar and log in the sidebar. You can close the sidebar and reopen the job later from the **Activity log**.
 
 ## Available actions
 

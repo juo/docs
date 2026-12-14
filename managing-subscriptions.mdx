@@ -27,7 +27,7 @@ With the filters set, you can select subscriptions and run a [bulk action](/bulk
 
 ## Change the delivery frequency
 
-Open the subscription and select **Edit cycle**. Set **Delivery every** to the new frequency and save. The next renewal date stays the same. To move it too, use **Change renewal date** in the same window.
+Open the subscription and select **Edit cycle**. Set **Delivery every** to the new frequency and save. The next renewal date stays the same, and the new frequency sets the gap after it. If the new plan renews on a fixed day, the next renewal moves to the first matching day on or after the scheduled date. To move the next renewal, use **Change renewal date** in the same window.
 
 ## Skip an upcoming order or product
 
@@ -37,6 +37,8 @@ You can skip a whole upcoming order, or only some products in it, without changi
 - **Skip the whole order:** on the customer page, in **Upcoming renewal**, click **Skip order**. The customer is not billed for that order, and the subscription renews again on the following billing date.
 
 Skipped products and orders stay visible in the upcoming renewal, marked as skipped, so you can see what the customer will be billed for next. Click **Unskip** or **Unskip order** to undo the skip.
+
+A skipped order stays skipped if you then change the renewal date, so the order on the new date is skipped too. To move a delivery, change the date instead of skipping. In the Customer Portal, skipping works differently: it moves the next renewal date forward by one cycle right away.
 
 Some skips cannot be undone from the Admin Panel:
 

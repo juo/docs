@@ -43,6 +43,10 @@ Changes apply from the next renewal. A payment method update sends a secure link
 
 To move the next renewal of a single product, subscribers open **Edit product** and pick a date in the **Next renewal** field. They can choose any date from tomorrow up to two cycles of the selected delivery frequency ahead. The field appears only when **change renewal date** is turned on.
 
+A product with its own renewal date keeps its delivery frequency. If its date is more than 24 hours from the other products' dates, it renews as a separate order, with its own shipping calculation. To ship it with the rest again, move its date to match theirs.
+
+Changing the delivery frequency doesn't move the next renewal date that's already scheduled; the new frequency sets the gap after it. If the new plan renews on a fixed day, the next renewal moves to the first matching day on or after the scheduled date.
+
 ## Choose what subscribers can change
 
 In Juo, go to **Settings** → **Customer Portal** to turn each action on or off:
@@ -50,6 +54,8 @@ In Juo, go to **Settings** → **Customer Portal** to turn each action on or off
 - **Management actions**: cancel, pause, skip, change renewal date, change frequency (including a custom frequency), change address and delivery method, redeem discount codes, reactivate canceled or failed subscriptions, add products as one-time purchases.
 - **Product editing**: add, remove, swap, change quantity or variant.
 - **Excluded products**: hide products from the portal. Turn on **auto-exclude new products** if you add products often.
+
+**Edit delivery frequency** shows subscribers the option to change their frequency. They choose from the frequencies available for the products in their subscription. Turn on **Set custom delivery frequency** to also let them set their own, in days, weeks or months, as long as it's at least every 7 days.
 
 Anything you turn off, subscribers need to ask your support team for.
 

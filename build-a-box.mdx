@@ -46,6 +46,20 @@ The parent product must be different from every product customers can put in the
 
 Add tiers so the discount grows as customers add more products. Base the number of tiers and their thresholds on how much your customers usually buy, and adjust them over time to raise average order value.
 
+Each tier has an **Applies to** setting that controls which purchase type gets its discount:
+
+| Option | The tier applies to |
+| --- | --- |
+| **Subscription and one-time** | Every box. This is the default, so tiers you created earlier keep working as before. |
+| **Subscription only** | Boxes bought as a subscription. |
+| **One-time only** | Boxes bought as a one-time purchase. |
+
+Use it to give subscribers a deeper discount than one-time buyers, or to offer a tier to one-time buyers only. Select **Edit** on a tier, choose an option in **Applies to**, then select **Confirm** before you save the box. The storefront shows the price for the purchase type the customer chooses, and checkout applies the same tier.
+
+- Two tiers that apply to the same purchase type can't share a threshold. A **Subscription only** tier and a **One-time only** tier can.
+- If **Restrict quantity to match available tiers** is on and no tier applies to one purchase type, customers can only buy the box the other way. Juo shows a warning when this happens, but you can still save the box.
+- After a customer subscribes, only tiers that apply to subscriptions count when they edit the box in the Customer Portal. A box whose tiers are all **One-time only** gets no tier discount as a subscription.
+
 ## Choose boxable products
 
 Select the products customers can add to the box. You can add as many as you want. Put the same products in a Shopify collection too: the storefront uses it to display the box.

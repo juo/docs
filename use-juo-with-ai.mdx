@@ -47,7 +47,7 @@ https://mcp.juo.com/mcp
     1. In Claude on the web or in Claude Desktop, open **Customize**, then **Connectors**.
     2. Select **\+**, then **Add custom connector**.
     3. Enter the server address above and save.
-    4. The first time you use the connector, Claude opens the Juo login page. Log in with your Juo account, choose the store, and grant access.
+    4. The first time you use the connector, Claude opens a Juo page that asks you to allow access. Select **Allow**, then log in with your Juo account, choose the store, and grant access.
 
     On Team and Enterprise plans, an organization owner adds the connector under **Organization settings**, then **Connectors**.
   </Tab>
@@ -58,10 +58,10 @@ https://mcp.juo.com/mcp
     claude mcp add --transport http juo https://mcp.juo.com/mcp
     ```
 
-    In a Claude Code session, run `/mcp`, select `juo`, and log in with your Juo account.
+    In a Claude Code session, run `/mcp` and select `juo`. In the Juo page that opens in your browser, select **Allow**, then log in with your Juo account.
   </Tab>
   <Tab title="Codex">
-    Add the server, then log in. The login opens in your browser.
+    Add the server, then log in. The login opens in your browser: select **Allow**, then log in with your Juo account.
 
     ```bash
     codex mcp add juo --url https://mcp.juo.com/mcp
@@ -81,12 +81,14 @@ https://mcp.juo.com/mcp
     }
     ```
 
-    Cursor asks you to log in before the tools become available.
+    Cursor asks you to log in before the tools become available. In the Juo page that opens, select **Allow**, then log in with your Juo account.
   </Tab>
   <Tab title="Other assistants">
     VS Code, Windsurf, Zed, Continue, and assistants that only support local servers each have their own setup. The [MCP reference](https://juo.dev/docs/mcp) has the configuration for each.
   </Tab>
 </Tabs>
+
+Each new connection starts with this Juo page. It names the app and shows where access will be sent, and the store when one is already chosen. Select **Allow** only for a connection you started yourself, from an app you trust. Otherwise, select **Cancel**.
 
 Once connected, start with a question that only reads data:
 
@@ -96,7 +98,7 @@ Once connected, start with a question that only reads data:
 
 The assistant works with your live store, so treat its actions as you would a teammate's.
 
-- **One store per connection.** Access is limited to the store you choose at login. To work with another store, connect again and choose that store.
+- **Only the stores you choose.** Access is limited to the stores you choose at login. If the store picker lets you select several stores, you can connect them in one connection. To work with another store, connect again and choose it.
 - **Changes are real.** Pausing, skipping, and canceling affect real subscribers, and canceling can email the customer. Review each action before your assistant runs it, and keep approval prompts on for anything that changes data.
 - **Deleting needs extra care.** Deleting a customer or a product is permanent. Workflows are never deleted through MCP: removing one archives it, and the run history stays.
 - **Workflows are saved as drafts.** The assistant asks before it publishes. Pop-ups, polls, and other customer-facing content can't be previewed through MCP, so open the draft in the [workflow editor](/workflows/workflows-overview) and check it before you publish.

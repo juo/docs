@@ -109,6 +109,8 @@ Pick a topic, then open a question. Can't find your answer? Ask in the box at th
 
   <Accordion title="How does a customer change their delivery address?">
     In the [Customer Portal](/customer-portal), when the subscription uses home delivery. With a pickup point, they change the pickup point there instead. Switching between a pickup point and home delivery is done by your team in Juo.
+
+    Changing the default address in their store account doesn't change the subscription, because each subscription keeps its own address.
   </Accordion>
 
   <Accordion title="Can I merge two Shopify customers when one has an active subscription?">
@@ -156,7 +158,13 @@ Pick a topic, then open a question. Can't find your answer? Ask in the box at th
   </Accordion>
 
   <Accordion title="Why does a payment take two days?">
-    SEPA payments take **24–48 hours** to complete. To fulfill on time, charge two days before the renewal date. See [Payment timing](/sepa-direct-debit#payment-timing).
+    SEPA payments usually take about two working days to complete, and can take longer around weekends and bank holidays. To fulfill on time, charge two days before the renewal date. See [Payment timing](/sepa-direct-debit#payment-timing).
+
+    If the subscriber pays another way while the payment is processing, the debit is still collected, so they pay twice. You also can't edit or cancel the subscription until the payment completes.
+  </Accordion>
+
+  <Accordion title="Can I change a subscriber's payment method for them?">
+    If backup payment methods are on for your store, you can switch the subscription to another method the customer has already saved: open the subscription and select **Change** under **Payment**. Only the customer can add a new payment method, in the Customer Portal. To see the portal as they do, select **Generate customer portal link**.
   </Accordion>
 
   <Accordion title="Why don't discounts work with iDEAL subscriptions?">
@@ -239,11 +247,15 @@ Pick a topic, then open a question. Can't find your answer? Ask in the box at th
   </Accordion>
 
   <Accordion title="Why do items in one subscription renew on different dates?">
-    A subscription can hold items with different frequencies and dates. Each date creates its own order.
+    A subscription can hold items with different frequencies and dates. Items whose dates are more than 24 hours apart renew as separate orders. This also happens when a subscriber moves one product's renewal date in the Customer Portal and it no longer falls within 24 hours of the others.
+  </Accordion>
+
+  <Accordion title="Why did an order go out after the frequency changed?">
+    Changing the frequency doesn't move the next renewal date that's already scheduled. To move the next order too, change the renewal date or skip the order. See [Change the delivery frequency](/managing-subscriptions#change-the-delivery-frequency).
   </Accordion>
 
   <Accordion title="Why did the first order include the free item twice?">
-    This comes from a custom workflow that includes the parent product in cycle 1. Turn on **Fulfill parent product automatically** to avoid the duplicate.
+    This comes from a custom workflow that includes the parent product in cycle 1, so the first order holds the paid line and a copy at 100% off. **Fulfill parent product automatically** marks the paid line as fulfilled, so only one ships, but stock still goes down for both. To avoid that, use a separate parent product that doesn't track inventory or require shipping. See [Define the workflow](/custom-workflows#define-the-workflow).
   </Accordion>
 
   <Accordion title="Why was no order created on the renewal date?">
@@ -292,7 +304,7 @@ Pick a topic, then open a question. Can't find your answer? Ask in the box at th
   </Accordion>
 
   <Accordion title="Can subscriptions renew when a product is out of stock?">
-    Yes. In Juo, turn on **Settings** → **General** → **Renew subscription when out of stock**. You may also want to turn off the out-of-stock notification under **Settings** → **Notifications**.
+    Yes. In Juo, go to **Settings** → **General** → **Out of stock items**. Choose **Renew with out-of-stock items** to bill and ship everything on schedule, or **Renew with in-stock items only** to ship what's available. **Wait until everything is in stock** holds the renewal instead. If you renew with out-of-stock items, you may also want to turn off the out-of-stock notification under **Settings** → **Notifications**.
   </Accordion>
 
   <Accordion title="How do I stop selling a product but keep its renewals?">

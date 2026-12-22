@@ -11,64 +11,59 @@ keywords:
   - "reduce cancellations"
 ---
 
-|  |  |
-| --- | --- |
-| **Who it's for** | Stores whose subscribers cancel because they have too much product or need a break |
-| **Goal** | Replace cancellations with skips, delays and changes that keep the subscription active |
-| **Primary metric** | Cancellation rate in the days after a renewal reminder |
-| **Supporting metrics** | Skips and delays per reminder, renewals that happen after a delay, support requests about unexpected charges |
+A subscriber surprised by a charge or a delivery often cancels. Reminded a few days earlier, the same subscriber usually skips or delays one order instead. The reminder is the last message before the charge, so it shows what is coming and offers one-click alternatives to canceling.
 
 <Tip>
-  **Start from a blueprint.** The **Delay order from email** blueprint sets up this flow as a ready-made workflow. In Juo, go to **Workflows**, open **Blueprints**, choose **Delay order from email** and select **Use this blueprint**. Complete its to-dos in **Quick setup**, then publish. It adds Delay 1 week and Delay 2 weeks buttons to your Klaviyo renewal email. See [Blueprints](/workflows/blueprints).
+  **Start from a blueprint.** In Juo, go to **Workflows** → **Blueprints**, select **Delay order from email** and click **Use this blueprint**. Complete the items in **Quick setup**, then publish. It adds **Delay 1 week** and **Delay 2 weeks** buttons to your Klaviyo renewal email. See [Blueprints](/workflows/blueprints).
 </Tip>
 
-## Why it matters
+## Reminder windows
 
-A subscriber who is surprised by a charge or a delivery is likely to cancel. The same subscriber, reminded a few days earlier, often just skips or delays one order. The renewal reminder is the last moment you control before the order is charged.
+Juo sends a reminder for each window you set before a renewal, 3 days before by default. Each window triggers Juo's **Subscription renewal** email and sends a separate **Upcoming Renewal Subscription** event to Klaviyo and Customer.io. For larger or less frequent orders, add a second window a week before.
 
-## The strategy
+In Klaviyo, each event carries `index`, `label` and `daysToRenewal`, so one flow can send different content for each window.
 
-### Remind at the right time
+Subscriptions billed every 6 months or longer also get an automatic email reminder 30 to 90 days before each renewal (30 by default). See [Long-term plans](/retention-flow#long-term-plans).
 
-Send the reminder early enough to act on, and close enough to be relevant. Three days before is a common default. For larger or less frequent orders, add a second reminder a week before.
+## Options in the reminder
 
-### Put the choices in the message
+| Cancellation reason | Option in the reminder | Juo link or action |
+| :-- | :-- | :-- |
+| Too much product | Skip this order or delay it by one or two weeks | **Skip** quick action, or the delay buttons from the blueprint |
+| Wrong timing | Change the renewal date | **Change Billing Date** quick link |
+| Wants something else | Swap or add a product | **View Subscription** quick link, or the **Add Product** quick action for upsell products |
+| Needs a break | Pause the subscription | **Pause** quick action |
 
-List what's in the next order and the date it ships. Then give one-click options for the most common reasons to cancel:
+List the products and date of the next order above the buttons. If you add an upsell, place it below the subscription details. Subscribers who click through to the Customer Portal expect the same options there.
 
-| Reason | Option in the reminder |
-| --- | --- |
-| Too much product | **Skip** this order, or delay it by one or two weeks |
-| Wrong timing | **Change the date** |
-| Wants something else | **Swap** a product, or add one |
-| Needs a break | **Pause** |
+## Link expiry
 
-Make the subscription easy to change in the Customer Portal too, so subscribers who click through find the same options.
+One-click links stop working after the quick actions token expiry, 3 days by default, counted from when Juo sends the event. With the default, a reminder sent 7 days before renewal has dead links for the last 4 days. Set the expiry to at least your earliest reminder window, and keep it at 30 days or less for security.
 
-### Keep it short
+## Repeat delays and cancellation access
 
-One clear message with a few buttons works better than a long email. Put any upsell below the subscription details, never above them.
+A subscriber who delays or skips every order probably needs a lower frequency. Offer a lower frequency in the next reminder instead of another delay.
 
-## Guardrails
+Keep a way to cancel in every reminder flow. Subscribers who can't find one complain to support and file chargebacks.
 
-- **Link expiry.** One-click links expire after a set time. Send the reminder as soon as the event arrives, and keep the expiry longer than the gap to the renewal.
-- **Don't hide cancellation.** Subscribers who can't find a way to cancel complain and charge back. Offer alternatives first, and keep the cancel option available.
-- **Watch repeat delays.** A subscriber who delays every order may need a lower frequency. Offer it.
+## Setup in Juo
 
-## How to measure it
+1. Set the reminder windows under **Settings** → **Retention and acquisition** → **Upcoming renewal reminders**. See [Retention settings](/retention-flow#upcoming-renewal-reminders).
+2. On the same page, set the [quick actions](/retention-flow#quick-actions) token expiry to at least your earliest reminder window.
+3. Send the reminder with the **Subscription renewal** email in [Notifications](/notifications), or a [Klaviyo](/klaviyo-integration) flow triggered by **Upcoming Renewal Subscription**. If Klaviyo or Customer.io sends the reminder, turn off Juo's notification so subscribers don't receive both.
+4. Add the **Skip** and **Pause** quick actions and the **Change Billing Date** quick link to the email. See [Quick actions](/quick-actions).
+5. _(Optional)_ Add delay buttons with the **Delay order from email** [blueprint](/workflows/blueprints).
+6. Under **Settings** → **Customer Portal**, turn on skip, change renewal date, change frequency and swap. See [Customer Portal](/customer-portal).
+7. _(Optional)_ Add an upsell below the order details. See [Upsells for subscriptions](/upsells-for-subscriptions).
+8. On a test subscription that renews inside your earliest window, open the reminder and click every button and link.
 
-- **Cancellation rate** within 7 days of a reminder, before and after you add the options.
-- **Actions per reminder**: skips, delays, date changes and swaps.
-- **Orders after a delay** that renew as planned.
+## Checking the effect
 
-## How to do this in Juo
-
-1. **Set when reminders go out** under **Settings** → **Retention and acquisition** → **Upcoming renewal reminders**. See [Retention settings](/retention-flow#upcoming-renewal-reminders).
-2. **Send the reminder** with Juo's **Subscription renewal** email in [Notifications](/notifications), or a Klaviyo flow triggered by **Upcoming Renewal Subscription**. See the [Klaviyo integration](/klaviyo-integration).
-3. **Add one-click actions** such as **Skip**, **Pause** and **Change Billing Date** to the email. See [Quick actions](/quick-actions).
-4. **Add delay buttons** with the **Delay order from email** [blueprint](/workflows/blueprints), which adds Delay 1 week and Delay 2 weeks buttons.
-5. **Allow changes in the portal.** Check that skip, change date, change frequency and swap are on in **Settings** → **Customer Portal**. See [Customer Portal](/customer-portal).
-6. **Optionally add an upsell** below the order details. See [Upsells for subscriptions](/upsells-for-subscriptions).
+| Metric | Where to find it |
+| :-- | :-- |
+| **Cancellations after a reminder** | **Canceled Subscription** events within 7 days of **Upcoming Renewal Subscription**, in Klaviyo, compared before and after adding the options |
+| **Actions per reminder** | Clicks per button, and **Skipped Subscription** and **Next Billing Date Updated Subscription** events after each reminder, in Klaviyo |
+| **Renewals after a delay** | **Billed Subscription** events that follow **Next Billing Date Updated Subscription**, in Klaviyo |
 
 ## Related guides
 

@@ -11,58 +11,56 @@ keywords:
   - "payment recovery"
 ---
 
-|  |  |
-| --- | --- |
-| **Who it's for** | Any store with card, PayPal or SEPA subscriptions |
-| **Goal** | Recover as many failed renewal payments as possible before the subscription changes to **Failed** |
-| **Primary metric** | Recovery rate: the share of failed payments paid within the dunning period |
-| **Supporting metrics** | Involuntary churn, time to recovery, share recovered by retry compared with a payment method update |
+Most failed renewal payments come from an expired card, a reached limit or a bank asking for authentication, and the subscriber rarely knows it happened. Juo retries the payment over the dunning period while your messages ask the subscriber to update their payment method.
 
-## Why it matters
+## How recovery works
 
-Subscribers whose payments fail usually didn't decide to leave. Their card expired, their limit was reached or their bank asked for authentication. This involuntary churn is often a large share of all cancellations, and most of it can be recovered with retries and a clear request to update the payment method.
+Juo retries a failed renewal payment on a schedule that spaces attempts further apart. With the default one-month dunning period, that's six retries, about 1, 4, 10, 17, 27 and 30 days after the renewal date. A backup payment method, if the subscription has one, can be tried sooner. The renewal order is created only after a payment succeeds, so unpaid orders never ship.
 
-## The strategy
+| Subscriber action | When Juo charges again |
+| :-- | :-- |
+| Edits the card already on the subscription | At the next scheduled retry |
+| Adds a new card and selects **Use** | Automatically, once the card is selected |
+| Selects **Retry now** in the Customer Portal | Immediately |
 
-### Retry, then ask
+If no payment succeeds before the period ends, the subscription changes to **Failed**.
 
-Many failures are temporary, such as insufficient funds a few days before payday. Retry the payment over several days before involving the subscriber. If retries keep failing, the subscriber has to act, usually by updating their card.
-
-### Message at each step
+## What to send and when
 
 | Moment | Message |
-| --- | --- |
-| **First failure** | A short note that the payment failed, with a link to update the payment method |
-| **Authentication needed** | A request to confirm the payment, for example with 3-D Secure |
-| **Before the final retry** | A reminder that the subscription will stop, with the same link |
-| **Subscription failed** | What they miss, and how to restart in one step |
+| :-- | :-- |
+| First failure | State that the payment failed and link to the payment method update |
+| Authentication needed | Ask the subscriber to confirm the payment, for example with 3-D Secure |
+| Before the final retry | Warn that the subscription stops after the next attempt and repeat the link |
+| Subscription failed | State what stops and how to restart in one step |
 
-Keep the tone factual. Subscribers rarely know a payment failed, and a clear message with one link works better than a warning.
+## Timing and message splits
 
-### Use the right window
+One month suits most monthly plans. A shorter period gives up on payments that would still clear, and a longer one ships recovered orders late. On a weekly plan, a payment recovered on day 27 ships almost four weeks late, so shorten the period.
 
-The dunning period is how long Juo retries before the subscription fails. Too short gives up on recoverable payments. Too long keeps sending products later than subscribers expect. One month, the default, suits most monthly plans. Shorten it for weekly plans. See [Dunning flow](/retention-flow#dunning-flow) for the default retry schedule.
+An expired or revoked card needs the subscriber to act, while insufficient funds often clears on a later retry. In Klaviyo, the `errorCode` property of **Billing Failed Subscription** carries the reason, for example `EXPIRED_PAYMENT_METHOD` or `INSUFFICIENT_FUNDS`, so you can send a different message for each.
 
-## Guardrails
+## Retry rules
 
-- **Don't ship unpaid orders.** Renewal orders are created only after payment.
-- **Space out retries.** Several retries on the same day rarely succeed and can trigger fraud checks.
-- **Check the update flow.** Test that the payment update link works on mobile for every payment method you offer.
-- **Watch SEPA separately.** SEPA failures arrive later and as chargebacks. See [SEPA chargebacks recovery](/sepa-chargebacks).
+Space custom retries at least a day apart. Same-day attempts rarely succeed and can trigger fraud checks at the card issuer.
 
-## How to measure it
+## Setup in Juo
 
-- **Recovery rate** per month, split by retry and by payment method update.
-- **Involuntary churn**: subscriptions that changed to Failed, as a share of active subscriptions.
-- **Email performance** of each failed-payment message: opens, clicks and payment method updates.
+1. Set the dunning period under **Settings** → **Retention and acquisition**. See [Dunning flow](/retention-flow#dunning-flow).
+2. Turn on **Subscription billing failed** and **Subscription billing requires an action** in [Notifications](/notifications), or build a [Klaviyo](/klaviyo-integration) flow from the **Billing Failed Subscription** and **Renewal Requires Action** events. If Klaviyo sends these emails, turn off the matching Juo notifications so subscribers don't get two.
+3. Add the **Change Payment Method** [quick link](/quick-actions) to each message, so subscribers update their payment method without logging in.
+4. _(Optional)_ For your own retry schedule, use a [Payment failed](/workflows/triggers#system-initiated) workflow with **Schedule Charge**, **Default Dunning** or **Fail Subscription**. See [Actions](/workflows/actions).
+5. For SEPA Direct Debit, failures can arrive days later as chargebacks. Set up [chargeback recovery](/sepa-direct-debit#chargeback-recovery).
+6. Test the payment update link on mobile for every payment method you offer.
 
-## How to do this in Juo
+## Checking recovery
 
-1. **Set the dunning period** under **Settings** → **Retention and acquisition**. See [Retention settings](/retention-flow#dunning-flow).
-2. **Send failed-payment messages.** Turn on **Subscription billing failed** and **Subscription billing requires an action** in [Notifications](/notifications), or build a Klaviyo flow from the **Billing Failed Subscription** and **Renewal Requires Action** events. See the [Klaviyo integration](/klaviyo-integration).
-3. **Link to the payment update.** Add the **Change Payment Method** quick link to your emails so subscribers update their card without logging in. See [Quick actions](/quick-actions).
-4. **Customize retries if needed.** A workflow with the **Payment failed** trigger can retry after a set delay with **Schedule Charge**, fall back to **Default Dunning**, or end the subscription with **Fail Subscription**. See [Triggers](/workflows/triggers#system-initiated) and [Actions](/workflows/actions).
-5. **Recover SEPA chargebacks** with automatic retries and a payment link. See [SEPA Direct Debit](/sepa-direct-debit#chargeback-recovery).
+| Metric | Where to find it |
+| :-- | :-- |
+| **Subscriptions in recovery** | **Subscriptions**, filtered by **Renewal status: Payment failed** |
+| **Involuntary churn** | **Subscriptions** with **Status: Failed**, as a share of active subscriptions |
+| **Recovery rate** | Subscriptions with a **Billing Failed Subscription** event followed by **Billed Subscription**, in Klaviyo |
+| **Message performance** | Opens, clicks and payment method updates per message, in your email tool |
 
 ## Related guides
 

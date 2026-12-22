@@ -1,7 +1,7 @@
 ---
 title: "Designing a cancellation flow that saves subscribers"
 sidebarTitle: "Cancellation flow"
-description: "Why subscribers cancel, which alternative fits each reason, and how to tell whether your flow saves subscriptions or only delays churn."
+description: "Match each cancellation reason to a practical alternative, and track whether saved subscriptions actually stay active."
 keywords:
   - "cancellation"
   - "churn"
@@ -10,77 +10,71 @@ keywords:
   - "cancel flow"
 ---
 
-|  |  |
-| --- | --- |
-| **Who it's for** | Any subscription brand that lets subscribers cancel online |
-| **Goal** | Understand why subscribers cancel and keep the ones you can serve better on different terms |
-| **Primary metric** | Save rate: the share of cancellation attempts that end with the subscription kept |
-| **Supporting metrics** | Cancellation reasons, retention of saved subscriptions 2–3 cycles later, cost per save |
+Subscribers usually cancel over timing, extra stock or a tight month rather than the product itself. A cancellation flow asks why they are leaving, offers an alternative that fits that reason and logs every response so you can see where your pricing, cadence or onboarding is losing people.
 
 <Tip>
-  **Start from a blueprint.** The **Cancel flow** blueprint sets up this flow as a ready-made workflow. In Juo, go to **Workflows**, open **Blueprints**, choose **Cancel flow** and select **Use this blueprint**. Complete its to-dos in **Quick setup**, then publish. To give subscribers a way to delay from the renewal email, add the **Delay order from email** blueprint too. See [Blueprints](/workflows/blueprints).
+  **Start from a blueprint.** In Juo, go to **Workflows** → **Blueprints**, select **Cancel flow** and click **Use this blueprint**. Complete the items in **Quick setup**, then publish. If you also want subscribers to delay orders directly from renewal emails, add the **Delay order from email** blueprint. See [Blueprints](/workflows/blueprints).
 </Tip>
 
-## Why it matters
+## How the flow works
 
-Many cancellations are not a rejection of the product. Subscribers leave because they have too much stock, the price feels high this month, the timing is wrong, or they never built the habit. Each of these has a better answer than canceling: a delay, a different frequency, a different product, or a one-off incentive.
+When a subscriber clicks **Cancel** in the Customer Portal, the flow runs in four steps:
 
-A cancellation flow matches the answer to the reason. It also records the reason for every attempt, which shows where your product, pricing, or delivery cadence is losing subscribers.
+1. Show a brief reminder of their active subscription benefits (savings, convenience or product results).
+2. Ask why they are canceling, using four to six options.
+3. Present an alternative matched to the reason they selected.
+4. Confirm the update if they accept an offer, or cancel the subscription if they decline.
 
-The revenue effect is direct. Each saved subscription adds at least one more paid cycle, and subscribers who move to a frequency or product that fits them tend to stay longer than those kept with a discount alone.
+| Cancellation reason | First offer | Fallback offer |
+| :-- | :-- | :-- |
+| Too much product | Delay the next order | Lower the delivery frequency |
+| Too expensive | Limited discount, if they haven't had one | Pause the subscription |
+| Not seeing results or not using it | Usage guidance | Swap to another product |
+| Other | Request open feedback | Cancel |
 
-## The strategy
+## Common patterns by product type
 
-A good cancellation flow has four steps:
+| Product type | Most common reason | Best starting offer |
+| :-- | :-- | :-- |
+| Coffee and consumables | Too much product | Order delay or lower frequency (no discount needed) |
+| Supplements and skincare | Not seeing results (early cycles) | Usage guidance, then a product swap |
+| Curated boxes | Too expensive or disliked last box | Skip or pause before offering a discount |
 
-1. **Remind them of the value.** Show what the subscription gives them: savings, convenience, results. Keep it short.
-2. **Ask for the reason.** Offer four to six options. Each reason gets its own response.
-3. **Offer the alternative that fits the reason.**
-4. **Confirm the outcome.** Confirm the change for saved subscriptions. If every offer is declined, cancel the subscription.
+## Configuration choices
 
-### Match the offer to the reason
+Keep the reason list to four to six options based on what your support team hears most; longer lists lower completion rates. Review open-text **Other** responses once a month and turn recurring themes into dedicated options with their own offers.
 
-| Reason | First offer | If declined |
-| --- | --- | --- |
-| Too much product | Delay the next order | Change the delivery frequency |
-| Too expensive | A limited discount, if they haven't had one | A pause |
-| Not seeing results or not using it | Usage guidance | A product swap |
-| Other | Ask for open feedback | Cancel |
+Start with a modest save discount limited to one or two renewals. A permanent discount saves the current cycle but reduces margin on every future order, and subscribers kept on cadence changes or swaps tend to stay longer than those kept on discounts alone.
 
-### Decisions to make
+Split paths where subscriber behavior differs. New subscribers usually need help using the product, while long-term subscribers more often need a different delivery schedule. You can branch on `subscription.cycle_count`, or build a separate path for a flagship or newly launched product.
 
-- **Which reasons to list.** Use the reasons your support team hears most. Long lists lower completion. Review the "Other" answers monthly and promote recurring ones to their own option.
-- **How big the discount is.** Start with a modest discount limited to one or two orders. A permanent discount saves the subscription but lowers the value of every future order.
-- **New vs long-term subscribers.** New subscribers usually need help using the product. Long-term subscribers more often need a different cadence. Give each group its own path.
-- **Product-specific paths.** A flagship or newly launched product can have its own content and questions.
+## Limits to enforce
 
-### Guardrails
+- **Cap discounts at one per customer.** Uncapped offers train subscribers to trigger the cancel flow whenever they want a discount.
+- **Stop at two offers per reason.** Extra screens create friction and lead to support complaints and chargebacks.
+- **Always keep cancellation accessible.** Every branch must end with a clear way to cancel. Hiding it damages trust and can violate consumer protection rules in your markets.
 
-- **One discount per customer.** Otherwise subscribers learn to start a cancellation to collect a discount.
-- **No more than two offers per reason.** More feels like an obstacle and leads to complaints and chargebacks.
-- **Always allow cancellation.** Every path ends with a way out. Hiding it hurts trust and can conflict with consumer protection rules in your markets.
+## Setup in Juo
 
-## Examples
+1. Open the **Cancel flow** blueprint, or create a workflow with the **Subscription cancellation requested** trigger. Only one workflow per trigger can be published, so edit your existing cancellation workflow rather than creating a second one.
+2. Update the opening step with your store's actual subscriber benefits, trim the list to four to six reasons and limit any save discount to one or two orders.
+3. Add branches where needed using [Conditions](/workflows/conditions), for example routing early cycles via `subscription.cycle_count` or isolating a flagship product.
+4. Open the Customer Portal as a test subscriber, click **Cancel** and test every reason path. Verify that every branch ends with a working cancel option.
+5. Publish the workflow. Publishing replaces the legacy cancellation poll in [Retention settings](/retention-flow#cancellation-flow).
 
-- **Coffee or consumables.** "Too much product" is usually the top reason. A delay or a lower frequency saves most of these without any discount.
-- **Supplements or skincare.** "Not seeing results" is common in the first orders. Usage guidance and a swap to a different product work better than a discount.
-- **Boxes and curated subscriptions.** "Too expensive" and "didn't like the last box" dominate. Offer a skip or a pause before a discount.
+## Checking whether saves stick
 
-## How to measure it
+Track three numbers to separate genuine saves from delayed churn:
 
-- **Save rate**, overall and per reason. A reason with a low save rate needs a different offer.
-- **How each flow ended.** In the **Activity log**, **Cancellation flow recovered** means the subscriber accepted an offer, which can change the subscription, for example pause it. **Cancellation flow retained** means they left the flow without canceling.
-- **Retention of saved subscriptions** two to three cycles later. If most saved subscriptions cancel at the next renewal, the offer delays churn instead of preventing it.
-- **Cost per save**: the discount value and free products given, compared with the revenue from the extra orders.
-- **Test before you roll out.** Compare two offers on a share of subscribers before you give one to everyone.
+| Metric | What to check |
+| :-- | :-- |
+| **Save rate** | Overall and broken down by reason, in the **Retention flow** tab of [Analytics](/analytics). A low save rate on one reason means the offer does not match the problem. |
+| **Retention after 2–3 cycles** | Share of saved subscriptions still active two to three renewals later. If most cancel on the next bill, the offer only delayed churn. |
+| **Cost per save** | Total discount value and free items granted compared against revenue from the additional paid orders. |
 
-## How to do this in Juo
+The **Activity log** shows how each flow ended. **Cancellation flow recovered** means the subscriber accepted an offer, which can change the subscription, for example pause it. **Cancellation flow retained** means they left the flow without canceling.
 
-1. **Create the workflow.** Start from the **Cancel flow** blueprint, or build your own workflow with the **Subscription cancellation requested** trigger. Only one workflow per trigger can be published, so extend an existing cancellation workflow instead of adding a second one.
-2. **Match it to your store.** Replace the value reminder with your own benefits, keep four to six reasons and set a small discount limited to one or two orders.
-3. **Branch where it helps.** Give new subscribers their own path with `subscription.cycle_count`, or a flagship product its own content. See [Conditions](/workflows/conditions).
-4. **Test it.** Open the Customer Portal as a test subscriber, select **Cancel** and go through every reason. Each path should end with a way to cancel.
-5. **Publish and measure.** A published cancellation workflow replaces the legacy cancellation poll in [Retention settings](/retention-flow#cancellation-flow). Review reasons in [Analytics](/analytics), and compare offers with an [experiment](/workflows/experiments).
+Before changing an offer for all subscribers, compare two alternatives on a split cohort using an [experiment](/workflows/experiments).
 
 ## Related guides
 

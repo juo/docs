@@ -108,6 +108,20 @@ Juo keeps these tags on the Shopify customer up to date as their subscriptions c
 | Customer with renewed subscription | `recurring_subscriber` | The customer has an active subscription that has renewed at least once. |
 | Customer with at least 2 subscriptions | `returning_subscriber` | The customer is active again after having been an active subscriber before. |
 
+### Fixed tags
+
+Juo also adds the tags below in specific situations. They don't appear in the Admin Panel and you can't rename them, so you can rely on them in your Shopify automations.
+
+| Tag | Added to | When Juo adds it |
+| --- | --- | --- |
+| `subscription_prepaid` | Order | Orders created for a prepaid subscription, billed for several deliveries at once. |
+| `subscription_postpaid` | Order | Renewal orders of a postpaid subscription, billed after the delivery. |
+| `subscription_instant_order` | Order | Instant orders, which a customer places outside the regular renewal schedule. Juo also adds the order tag for each subscription (default `subscription`) and the subscription reference, but not the renewal or cycle tags. |
+| `from_subscription_chargeback` | Order | The replacement order Juo creates to retry a charge after a chargeback. |
+| `from_<order ID>` | Order | Orders created from another order: the order Juo creates for each delivery of a prepaid order, and the chargeback retry order. `<order ID>` is the Shopify ID of the original order. |
+| `chargeback` | Order | An order that received a chargeback. |
+| `subscription_intent` | Customer | A customer who bought subscription products as one-time items and is likely to subscribe. Juo uses this tag for the **Customers with subscription intent** segment in Shopify. |
+
 ## Copy initial order attributes
 
 Enable this to copy selected custom attributes from the customer’s **first order** onto the subscription. This is useful when a shipping app adds pickup-point codes after checkout.

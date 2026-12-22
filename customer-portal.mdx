@@ -47,6 +47,23 @@ A product with its own renewal date keeps its delivery frequency. If its date is
 
 Changing the delivery frequency doesn't move the next renewal date that's already scheduled; the new frequency sets the gap after it. If the new plan renews on a fixed day, the next renewal moves to the first matching day on or after the scheduled date.
 
+### Paused, canceled and failed subscriptions
+
+Subscribers can also change a subscription that is not active, so it is set up before it is resumed or reactivated. They can change its renewal date, frequency, products, payment method and delivery details.
+
+| Status | Editable in the portal |
+| --- | --- |
+| Paused | Always |
+| Canceled | Only when **Reactivate cancelled subscription** is turned on |
+| Failed | Only when **Reactivate failed-payment subscription** is turned on |
+| Expired | Never |
+
+On a subscription that is not active:
+
+- A new renewal date takes effect only once the subscription is active again.
+- Subscribers can't remove the last product. The portal shows **The last product can only be removed while your subscription is active.**
+- Removing a product skips the cancellation flow and its retention offers.
+
 ## Choose what subscribers can change
 
 In Juo, go to **Settings** → **Customer Portal** to turn each action on or off:

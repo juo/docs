@@ -27,18 +27,18 @@ Subscriptions billed every 6 months or longer also get an automatic email remind
 
 ## Options in the reminder
 
-| Cancellation reason | Option in the reminder | Juo link or action |
+| Cancellation reason | Option in the reminder | Quick action |
 | :-- | :-- | :-- |
-| Too much product | Skip this order or delay it by one or two weeks | **Skip** quick action, or the delay buttons from the blueprint |
-| Wrong timing | Change the renewal date | **Change Billing Date** quick link |
-| Wants something else | Swap or add a product | **View Subscription** quick link, or the **Add Product** quick action for upsell products |
-| Needs a break | Pause the subscription | **Pause** quick action |
+| Too much product | Skip this order or delay it by one or two weeks | `Skip`, or the delay buttons from the blueprint |
+| Wrong timing | Change the renewal date | `ChangeBillingDate` |
+| Wants something else | Swap or add a product | `ViewSubscription`, or `Products` for upsell products |
+| Needs a break | Pause the subscription | `Pause` |
 
 List the products and date of the next order above the buttons. If you add an upsell, place it below the subscription details. Subscribers who click through to the Customer Portal expect the same options there.
 
 ## Link expiry
 
-One-click links stop working after the quick actions token expiry, 3 days by default, counted from when Juo sends the event. With the default, a reminder sent 7 days before renewal has dead links for the last 4 days. Set the expiry to at least your earliest reminder window, and keep it at 30 days or less for security.
+Quick actions stop working in one click after the token expiry, 3 days by default, counted from when Juo sends the event. After that, a link only opens the Customer Portal: the subscriber logs in, unless they're already signed in to your store, and makes the change there. With the default, a reminder sent 7 days before renewal loses its one-click links for the last 4 days. Set the expiry to at least your earliest reminder window, and keep it at 30 days or less for security.
 
 ## Repeat delays and cancellation access
 
@@ -51,7 +51,7 @@ Keep a way to cancel in every reminder flow. Subscribers who can't find one comp
 1. Set the reminder windows under **Settings** → **Retention and acquisition** → **Upcoming renewal reminders**. See [Retention settings](/retention-flow#upcoming-renewal-reminders).
 2. On the same page, set the [quick actions](/retention-flow#quick-actions) token expiry to at least your earliest reminder window.
 3. Send the reminder with the **Subscription renewal** email in [Notifications](/notifications), or a [Klaviyo](/klaviyo-integration) flow triggered by **Upcoming Renewal Subscription**. If Klaviyo or Customer.io sends the reminder, turn off Juo's notification so subscribers don't receive both.
-4. Add the **Skip** and **Pause** quick actions and the **Change Billing Date** quick link to the email. See [Quick actions](/quick-actions).
+4. Add the `Skip`, `Pause` and `ChangeBillingDate` quick actions to the email. See [Quick actions](/quick-actions).
 5. _(Optional)_ Add delay buttons with the **Delay order from email** [blueprint](/workflows/blueprints).
 6. Under **Settings** → **Customer Portal**, turn on skip, change renewal date, change frequency and swap. See [Customer Portal](/customer-portal).
 7. _(Optional)_ Add an upsell below the order details. See [Upsells for subscriptions](/upsells-for-subscriptions).

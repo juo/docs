@@ -48,7 +48,7 @@ Space custom retries at least a day apart. Same-day attempts rarely succeed and 
 
 1. Set the dunning period under **Settings** → **Retention and acquisition**. See [Dunning flow](/retention-flow#dunning-flow).
 2. Turn on **Subscription billing failed** and **Subscription billing requires an action** in [Notifications](/notifications), or build a [Klaviyo](/klaviyo-integration) flow from the **Billing Failed Subscription** and **Renewal Requires Action** events. If Klaviyo sends these emails, turn off the matching Juo notifications so subscribers don't get two.
-3. Add the **Change Payment Method** [quick link](/quick-actions) to each message, so subscribers update their payment method without logging in.
+3. Add the `ChangePaymentMethod` [quick action](/quick-actions) to the billing failed message, so subscribers update their payment method without logging in. The **Renewal Requires Action** event carries `NextActionUrl` instead: link to it in the authentication message so subscribers can confirm the payment.
 4. _(Optional)_ For your own retry schedule, use a [Payment failed](/workflows/triggers#system-initiated) workflow with **Schedule Charge**, **Default Dunning** or **Fail Subscription**. See [Actions](/workflows/actions).
 5. For SEPA Direct Debit, failures can arrive days later as chargebacks. Set up [chargeback recovery](/sepa-direct-debit#chargeback-recovery).
 6. Test the payment update link on mobile for every payment method you offer.

@@ -135,7 +135,8 @@
           {
             "group": "Analytics",
             "pages": [
-              "analytics"
+              "analytics",
+              "activity-log"
             ]
           },
           {

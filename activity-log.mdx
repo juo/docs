@@ -1,0 +1,72 @@
+---
+title: "Activity log"
+description: "See what changed in your store, who changed it, and the values before and after, in the Activity log of the Admin Panel."
+---
+
+The **Activity log** lists everything that happened to your subscriptions, subscribers and settings. Each row shows the event, what it happened to, who did it and when. Open **Activity log** in the Admin Panel to see the log for your whole store.
+
+Every subscription and subscriber page also has its own log. See [Logs on subscription and subscriber pages](#logs-on-subscription-and-subscriber-pages).
+
+## Who made the changes
+
+Four tiles at the top count the changes made in the last 30 days, grouped by who made them. Each tile also shows a trend against the 30 days before.
+
+| Tile | What it counts |
+|---|---|
+| **Subscribers** | Changes subscribers made themselves, for example in the Customer Portal |
+| **Team** | Changes your team made in the Admin Panel, including bulk actions |
+| **System** | Changes Juo made on its own, for example renewals, payment retries and emails |
+| **API & MCP** | Changes made with an Admin API key, or through MCP or the CLI |
+
+An action you take in the Admin Panel counts under **Team**, even when the Admin Panel makes the change through the Admin API. Only calls made with an API key, MCP or the CLI count under **API & MCP**.
+
+Each email sent to a subscriber is listed and counted once.
+
+## Search and filter the log
+
+Use the search box to find events by name, or a subscriber. Then narrow the list with the filters:
+
+| Filter | What it does |
+|---|---|
+| **Log** | **Activity** for what happened to subscriptions, subscribers and orders, or **Panel changes (audit)** for changes to your store's setup, such as settings |
+| **Event** | One or more event types, such as **Settings changed** or **Renewal failed** |
+| **Category** | A group of events, such as **Subscriptions**, **Billing**, **Orders**, **Emails**, **Workflows** or **Bulk actions** |
+| **Done by** | **Team member**, **Subscriber**, **System**, **Bulk action** or **API / MCP** |
+| **Date** | A date or date range |
+
+You can also sort by date (newest or oldest first), switch between **Exact dates** and **Relative dates**, and set how many rows **Show per page** shows.
+
+Your search and filters are saved in the page address. Reload the page or share the link, and the same view opens.
+
+## Event details
+
+Select a row to open the event's details.
+
+- **Summary.** Under the event name, one line says what changed, with the date and time of the change.
+- **Details.** For a change to a subscription or a subscription item, each changed field is listed once with its value before and after, for example **Quantity**: 1 → 3. A field that had no value before shows only the new value. A field that was cleared shows the old value followed by "→ empty". A billing date is shown in your store's time zone.
+- **Attributes.** When a change added, changed or removed attributes on a subscription, every one of them is listed.
+- **Who.** **Done by** names who made the change: the team member's name, the subscriber's name, **System**, **Admin API** for an API key, or a name followed by "via MCP" or "via CLI".
+- **Links.** Open the subscription, the subscriber or the Shopify order the event belongs to. Select **Only this subscriber** to show only that subscriber's events.
+
+When the event is an email or a bulk action, select **Open email** to see the email that was sent, or **Open bulk action** to follow its progress and log.
+
+Select the event type tag in the details to show only events of that type.
+
+## Logs on subscription and subscriber pages
+
+A subscription's page shows the log of everything that happened to that subscription. A subscriber's page shows everything that happened to that subscriber and their subscriptions.
+
+These logs have the same table, search, filters and details as the store's log. They have no tiles and no **Log** filter, because they only list activity.
+
+## What you find in the log
+
+| Event | What the log shows |
+|---|---|
+| Subscription paused, resumed, reactivated or canceled | The status before and after, for example **Status: Active → Cancelled**, and the reason given when there is one |
+| Subscription updated | Each changed field with its value before and after |
+| Renewal failed | The reason from the payment provider or Shopify. See [Failed renewals](/managing-subscriptions#failed-renewals) |
+| Order not placed after payment | The message your store returned when Shopify refused the order. See [Not placed after payment](/managing-subscriptions#not-placed-after-payment) |
+| Emails | Each email sent to a subscriber, with its delivery |
+| Bulk actions | Each bulk action that ran. See [Bulk actions](/bulk-actions#results-and-activity-log) |
+| Subscriber logins | Logins and failed logins, and a block when a subscriber's email is temporarily blocked after too many login attempts |
+| Settings changed | Changes to your store's settings, in **Panel changes (audit)** |

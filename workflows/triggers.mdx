@@ -33,13 +33,17 @@ Customer-initiated triggers can carry **UTM parameters** from the link that open
 | Trigger | Description |
 |---|---|
 | `Payment failed` | Triggered when a billing attempt fails on a recurring order. Use dunning actions (`Schedule Charge`, `Default Dunning`, `Fail Subscription`) to control retries. |
-| `Next order updated` | Triggered whenever the subscription is changed or interacted with, and validated again just before renewal. Defines and updates the upcoming renewal order. Use schedule-order actions to modify or block it. |
+| `Next order updated` | Defines the upcoming renewal order. Upcoming orders show the changes it makes, and all of its actions run when the renewal is prepared. Use schedule-order actions to modify or block it. |
 | `Chargeback initiated` | Triggered when a chargeback is initiated on a subscription order. |
 | `Subscription order created` | Triggered after an order has been placed for a subscription, for the first purchase and for every renewal. No default outcome: only configured actions run. |
 
 ### Next order updated
 
-*Next order updated* fires whenever a subscription is interacted with in a way that changes the state ahead of the upcoming renewal. The flow is also validated just before every subscription order. Effectively, it lets you add rules that always apply as long as the conditions are met.
+*Next order updated* sets the rules for the upcoming renewal order. The rules apply to every renewal that meets your conditions.
+
+When you or a customer view upcoming orders in the Admin Panel, the Customer Portal or through the API, the orders show the changes the workflow makes to them, such as an added gift or discount. The workflow's other actions, such as adding a customer tag or sending a Klaviyo event, don't run on a view.
+
+All of the workflow's actions run when Juo prepares the renewal order. This can happen more than once for the same renewal, for example before each renewal reminder. If the workflow has an A/B test, a customer sees the same variant in their upcoming orders as in the renewal.
 
 Example use cases:
 

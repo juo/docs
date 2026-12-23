@@ -20,8 +20,17 @@ Use the filters on the **Subscriptions** list to narrow it down. Filters combine
 | **Cycle** | The current billing cycle |
 | **Renewal status** | Why the last renewal failed, for example **Payment failed**, **Out of stock**, **Blocked by workflow**, or **Not placed after payment**. See [Failed renewals](#failed-renewals) |
 | **Stock** | **Has out-of-stock items**: subscriptions with a product that is out of stock now. Use it to find subscriptions that will fail to renew before the renewal runs |
+| **Customer tag** | **Includes**: subscriptions whose customer has any of the selected tags. **Excludes**: subscriptions whose customer has none of them. See [Filter by customer tag](#filter-by-customer-tag) |
 
 The **Stock** filter checks current inventory. **Renewal status: Out of stock** lists subscriptions whose last renewal already failed because of stock.
+
+### Filter by customer tag
+
+In the **Customer tag** filter, switch between **Includes** and **Excludes**, then select tags on each side. You can use both sides together, for example to list subscriptions of customers tagged `VIP` who are not tagged `wholesale`. Tags match whole and ignore case, so `vip` also matches `VIP`. You can select up to 50 tags on each side.
+
+A tag can only be on one side. Selecting it on one side removes it from the other.
+
+Subscriptions whose customer's tags aren't known to Juo yet match neither side, so they are left out of the list. This means a bulk action on a list filtered by customer tag never reaches a customer whose tags Juo can't check.
 
 With the filters set, you can select subscriptions and run a [bulk action](/bulk-actions) on them.
 

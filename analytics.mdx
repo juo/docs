@@ -1,35 +1,113 @@
 ---
 title: "Analytics and reports"
-description: "Monitor subscription performance and export metrics from the Admin Panel."
+description: "Track subscription revenue, churn, products and cohorts, and export reports from Analytics in the Admin Panel."
 ---
 
-Open **Analytics** in the Admin Panel to review performance and export data. Most views share a date range: last **7**, **30**, or **90** days, or a custom range.
+Open **Analytics** in the Admin Panel to see how your subscriptions perform. Every store has the same dashboard, with eight tabs.
 
-## Views
+All money figures are shown in your store's currency. Juo converts orders in other currencies at the latest published exchange rate.
+
+<Note>
+On a new store, Analytics shows **Analytics is being set up** until Juo finishes the first sync of your data. Your numbers appear when it is done.
+</Note>
+
+## Tabs
 
 | Tab | What you get |
 |---|---|
-| **General** | Revenue, subscription orders, AOV, LTV, churn, recurring revenue and forecast |
-| **Subscribers** | Active subscribers with Existing / New / Reactivated / Churned breakdown |
-| **Products** | Product performance table with CSV export; upsell product performance |
-| **Build-a-box** | Build-a-box performance metrics |
-| **Cohort retention** | Retention and revenue cohorts by order number or by month; optional product filter |
-| **Retention flow** | Cancellation flows triggered, recovered, and canceled; reasons and recovery-step performance; CSV export |
-| **Reports** | Build a custom data report, preview it, then export |
+| **Overview** | Revenue split, subscriber activity, subscriber LTV and a preview of every other tab |
+| **Calendar** | Revenue and orders per day, with upcoming renewals |
+| **Revenue split** | Subscriber orders against one-time orders, MRR trend and selling plan performance |
+| **Revenue flow** | What changed your revenue this month against the month's plan |
+| **Cancellations & churn** | Churn rates, voluntary and involuntary cancellations, revenue lost and cancellation reasons |
+| **Products** | Product performance, Build-a-box and upsell products |
+| **Cohort analysis** | Retention, revenue and LTV per signup cohort |
+| **Reports** | A custom table of subscriber, subscription and revenue columns, exported to CSV |
+
+## Date range, comparison and filters
+
+Each tab has its own date range. Turn on a comparison to measure every figure against the previous period or the same period last year. Change badges on each card show the difference.
+
+Most tabs have filters, such as **Selling plan**, **Frequency** and **Product variant**. Filters apply to every card on the tab and stay pinned at the top while you scroll.
+
+Select the ⓘ icon next to a card title to see what the figure counts.
+
+## Overview
+
+The Overview starts with the **Revenue split** card: revenue from **Subscriber orders** and **One-time orders**, with each part's share and AOV. Select **Show breakdown** to split subscriber orders into **Subscription items**, **Upsells** and **Instant orders**.
+
+Below it, **Subscribers activity** charts new, reactivated, resumed, churned and paused subscribers against active subscribers, and **Subscriber LTV** charts lifetime value over time. The last row previews the other tabs. Select a preview to open its tab.
+
+## Calendar
+
+The **Calendar** shows revenue and orders for each day, in your store's time zone. Switch between **Month**, **Quarter** and **Year**, and select **Go to today** to jump back to the current month. Hover over a day to see its figures.
+
+**Upcoming renewals** projects the orders and revenue still expected. The projection accounts for scheduled skips and free orders. Expected revenue is drawn lighter than revenue already collected.
+
+## Revenue split
+
+**Revenue split** breaks revenue down the same way as the Overview card. A line counts as a subscriber order when it belongs to a subscription. Everything else, including one-time Build-a-box purchases, counts as a one-time order. Subscriber orders and one-time orders add up to the tab's revenue.
+
+The tab also includes:
+
+- **Subscriber orders revenue trend**: subscription items, upsells and instant orders per day, week or month.
+- **MRR trend**: monthly recurring revenue over the date range.
+- **Selling plan performance**: revenue per selling plan.
+
+An order with lines in more than one category counts once in each, so order counts across categories can add up to more than the total.
+
+## Revenue flow
+
+**Revenue flow** compares what you collected this month with the month's plan. The plan is what your subscriptions were scheduled to charge on the 1st of the month. Juo rebuilds it from your subscription history.
+
+The chart shows how revenue moved from the plan to where the month is heading:
+
+- Lost: **Churned**, **Paused** and **Failed payments**.
+- Reduced: **Removed products**, **Price lowered** and **Discounts applied**.
+- Gained: **New subscribers**, **Reactivated**, **Added products**, **Quantity increased**, **Price raised**, **Discount ended**, **Moved into the month** and **One-time orders**.
+- **Skipped or moved**: charges skipped or moved to a later month.
+- **Price change, cause unknown**: a price change that the subscription's lines don't explain.
+
+A renewal counts in the month its payment started. It shows as collected once it settles, as expected until then, and as failed if it bounces. A SEPA Direct Debit charged at the end of a month therefore stays in that month.
+
+The view includes new subscribers, one-time orders and upsells to existing subscribers. Turn on **Hide new revenue** to see the plan only. The result then reads **Heading for (plan only)**. The switch is unavailable for months with no plan to rebuild, such as months still to come.
+
+## Cancellations & churn
+
+**Cancellations & churn** shows:
+
+- **Subscriber churn rate** and **Subscription churn rate**, with a **Churn trend** chart.
+- **Voluntary cancellation** and **Involuntary cancellation**, compared in **Involuntary vs voluntary churn**.
+- **Subscribers lost**, **Revenue lost**, **Same day cancellation** and **Avg. orders before cancelling**.
+- **Cancellation reasons**: every reason customers gave, with how many cancellation flows started, ended in a cancellation or were recovered.
+
+Filter by **User cohort**, **Frequency**, **Selling plan** or **Product variant**.
+
+## Products
+
+**Products** lists **Product performance** for every product sold, with total revenue, recurring revenue and quantity. The **Build-a-box** section shows box orders, box revenue and average order value, and **Upsell products** lists products added as upsells.
+
+## Cohort analysis
+
+**Cohort analysis** groups subscribers by when they signed up. Choose a **Measure**: **Monthly retention**, **Revenue** or **LTV**. Choose **Columns by**: **By order number** or **By month**. Cells a cohort has not reached yet stay blank. Filter by **Frequency**, **Selling plan** or **Product**.
 
 ## Reports
 
 On **Analytics → Reports**:
 
-1. Choose a bucket: **Daily**, **Weekly**, **Monthly**, or **Yearly**.
-2. Select the columns you need (subscribers, subscriptions, and revenue metrics).
-3. **Generate** to preview, then **Export**.
+1. Under **Group report by**, choose **Day**, **Week**, **Month** or **Year**.
+2. **Select columns** from the **Subscribers**, **Subscriptions** and **Revenue** groups.
+3. Select **Generate report** to preview the table, then **Export CSV**.
 
-Available column groups include:
+Available columns include:
 
-- **Subscribers**: Active, Paused, New, Reactivated, Resumed, Churned, LTV, AOV, average orders per customer
-- **Subscriptions**: New, Renewals, Cancellations, churn count, cancellation flow started / retained / recovered
-- **Revenue**: New subscription, renewals, upsells, and churn revenue
+- **Subscribers**: Active subscribers, Pauses, New, Reactivated, Resumed and Churned subscribers, Subscriber LTV, Subscriber AOV, Average orders per customer
+- **Subscriptions**: New subscriptions, Renewals, Cancellations, Churn (count), Cancellation flow started, retained and recovered
+- **Revenue**: New subscription revenue, Renewals revenue, Upsells revenue, Churn revenue
+
+## Export
+
+Select **Export PDF** next to the date range to save the current tab as a PDF. Cards with a ⋯ menu also offer **Export to CSV**.
 
 ## Activity log
 

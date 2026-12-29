@@ -20,7 +20,7 @@ Four tiles at the top count the changes made in the last 30 days, grouped by who
 
 An action you take in the Admin Panel counts under **Team**, even when the Admin Panel makes the change through the Admin API. Only calls made with an API key, MCP or the CLI count under **API & MCP**.
 
-Each email sent to a subscriber is listed and counted once.
+Each email has one **Email sent** entry. When it's delivered, opened, clicked or bounced, the log adds a separate entry.
 
 ## Search and filter the log
 
@@ -66,7 +66,7 @@ These logs have the same table, search, filters and details as the store's log. 
 | Subscription updated | Each changed field with its value before and after |
 | Renewal failed | The reason from the payment provider or Shopify. See [Failed renewals](/managing-subscriptions#failed-renewals) |
 | Order not placed after payment | The message your store returned when Shopify refused the order. See [Not placed after payment](/managing-subscriptions#not-placed-after-payment) |
-| Emails | Each email sent to a subscriber, with its delivery |
+| Emails | Each email sent to a subscriber, with separate entries when it's delivered, opened, clicked or bounced |
 | Bulk actions | Each bulk action that ran. See [Bulk actions](/bulk-actions#results-and-activity-log) |
 | Subscriber logins | Logins and failed logins, and a block when a subscriber's email is temporarily blocked after too many login attempts |
 | Settings changed | Changes to your store's settings, in **Panel changes (audit)** |

@@ -78,7 +78,7 @@ The Editor shows the selected overlay at its real width, without the page behind
 An overlay always keeps at least one block, so its last block has no delete option. The overlay's own close button does nothing in the Editor.
 
 <Warning>
-  You can remove an overlay's form block. The Editor doesn't warn you, and subscribers who open the overlay then see only your other blocks, with no way to make the change. While the form is missing, the add menu of that overlay offers it again.
+  You can remove an overlay's form block. The Editor doesn't warn you, and subscribers who open the overlay then see only your other blocks, with no way to make the change. While the form is missing, the add menu of that overlay offers it again. Each form block is offered only in its own overlay.
 </Warning>
 
 ## Built-in blocks
@@ -174,6 +174,8 @@ In the full Editor, you can put your own blocks around a step's action block, fo
 The composition list shows the blocks of that step only. To edit another step, pick it in the **Block state** dropdown. Add, reorder and remove blocks the same way as in an [overlay](#overlays): click **+** above the list, drag blocks in the list or the preview, or click the delete icon on a block's row. A step always keeps at least one block.
 
 You can also delete the step's action block, for example to answer the step with a custom block of your own. While the step has no action block, the add menu offers it again under **This step**, with the step's settings.
+
+The add menu offers **Cancellation summary (compact)** only in steps of workflows triggered by `Subscription cancellation requested`.
 
 The Editor shows the step at its real width, without the page behind it. The step's close button does nothing in the Editor.
 

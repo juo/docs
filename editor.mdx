@@ -72,6 +72,7 @@ Overlays are listed only when you open the Editor directly, not from **Preview i
 The Editor shows the selected overlay at its real width, without the page behind it, and selects the overlay. The sidebar then lists the overlay's blocks in its composition list:
 
 - **Add**: Click **+** above the list and pick a block, for example to put a banner or a note above the form.
+- **Reorder**: Drag blocks in the list or in the preview.
 - **Remove**: Click the delete icon on the block's row in the list, or delete the block in the preview.
 
 An overlay always keeps at least one block, so its last block has no delete option. The overlay's own close button does nothing in the Editor.
@@ -170,11 +171,17 @@ Open a workflow in the builder and click **Preview in Editor** to customize how 
 
 In the full Editor, you can put your own blocks around a step's action block, for example a banner or a note above a discount offer. Select the workflow in the page selector. The Editor selects the workflow, and the sidebar title shows the workflow's name and the step on screen, for example "Cancellation flow · Offer discount".
 
-The composition list shows the blocks of that step only. To edit another step, pick it in the **Block state** dropdown. Add and remove blocks the same way as in an [overlay](#overlays): click **+** above the list, or the delete icon on a block's row. A step always keeps at least one block.
+The composition list shows the blocks of that step only. To edit another step, pick it in the **Block state** dropdown. Add, reorder and remove blocks the same way as in an [overlay](#overlays): click **+** above the list, drag blocks in the list or the preview, or click the delete icon on a block's row. A step always keeps at least one block.
+
+You can also delete the step's action block, for example to answer the step with a custom block of your own. While the step has no action block, the add menu offers it again under **This step**, with the step's settings.
 
 The Editor shows the step at its real width, without the page behind it. The step's close button does nothing in the Editor.
 
 Blocks you add to a step show in every run of that step once you **Publish**.
+
+<Warning>
+  A step marked as required hides its close button only while it holds its action block. If you delete the action block, subscribers can close the step without answering it, and closing it ends the flow.
+</Warning>
 
 ## Global styles
 

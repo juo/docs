@@ -1,149 +1,120 @@
 ---
 title: "Quick actions"
-description: "Quick Actions in Juo Subscriptions let merchants embed one-click links in Klaviyo email campaigns, enabling customers to add products, resume, or update their subscriptions without logging in."
+description: "Add one-click links to your Klaviyo and Customer.io emails that sign subscribers in and open a screen in the Customer Portal or change their subscription."
+keywords:
+  - "quick actions"
+  - "quick links"
+  - "one-click links"
+  - "email links"
+  - "skip from email"
+  - "pause from email"
+  - "magic link"
 ---
 
-### Key Features
+Quick actions are links you add to your Klaviyo or Customer.io emails. A subscriber who clicks one is signed in to the Customer Portal without a password and lands on their subscription. Depending on the link, the portal opens a screen for them, such as the address form, or makes the change immediately, such as skipping the next order.
 
-- **Quick Links**: Redirect customers to specific subscription management views.
-- **Quick Actions**: Allow one-click subscription actions.
+Juo adds the links to the events it sends to [Klaviyo](/klaviyo-integration) and [Customer.io](/customerio-integration), built for the subscriber and subscription in each event. Every event carries them except **Renewal Requires Action**, which carries only `NextActionUrl` for confirming the payment, and **Opened Subscription Fulfillment**.
 
-### Security
+## How the links work
 
-- Links and actions expire after 72 hours.
-- Delegated tokens ensure secure access.
+Quick action links work for 3 days after Juo sends the event, by default. During that time, a click signs the subscriber in and runs the action.
 
-To access the properties that are available for each link or action, you need to add an Email action in Klaviyo and switch from the content editor to the preview mode as you set up the content. You can copy the properties from the preview back into the text fields in the content.
+Once a link expires, it still opens the Customer Portal, but it no longer runs the action. The subscriber makes the change there themselves, after logging in if they aren't already signed in.
 
----
+Change the expiry under **Settings** → **Retention and acquisition** → **Quick actions**, and keep it at 30 days or less for security. See [Retention settings](/retention-flow#quick-actions).
 
-## Quick Links
+The links open the Customer Portal on your storefront, or on your own Customer Portal domain if you use one.
 
-Quick Links are used to direct customers to specific places in Juo Customer Portal. These links should be configured in Klaviyo using the keys provided below.
+## Links that open a screen
 
-## Available Quick Links
+These links open the subscription in the Customer Portal with a screen already open. The subscriber completes the change there.
 
-- **View Subscription**
-- **Add Products**
-- **Edit Address**
-- **Change Payment Method**
-- **Change Billing Date**
-- **Add Discount**
-- **Change Shipping Method**
+| Property | Opens |
+| :-- | :-- |
+| `QuickLinks.ViewSubscription` | The subscription page |
+| `QuickLinks.ChangeBillingDate` | The renewal date picker |
+| `QuickLinks.ChangePaymentMethod` | The payment method update |
+| `QuickLinks.EditAddress` | The delivery address form |
+| `QuickLinks.ChangeShippingMethod` | The shipping method selection |
+| `QuickLinks.AddProducts` | The add products screen |
+| `QuickLinks.AddDiscount` | The discount code field |
 
----
+`EditAddress`, `ChangeShippingMethod`, `AddProducts` and `AddDiscount` open their screen only when that option is turned on in your [Customer Portal](/customer-portal) settings. `AddDiscount` also needs the subscription to be active or paused. Otherwise the subscriber lands on the subscription page.
 
-## Quick Actions
+## Links that act immediately
 
-Quick Actions allow customers to perform specific tasks directly from their email. These actions include pausing, skipping, or renewing a subscription.
+These links make the change as soon as the page opens, with no confirmation step. The Customer Portal then shows the subscriber the result.
 
-## Available Quick Actions
+| Property | Does |
+| :-- | :-- |
+| `QuickActions.Skip` | Skips the next order |
+| `QuickActions.Pause` | Pauses the subscription, if subscribers can pause in your Customer Portal settings |
+| `QuickActions.Resume` | Resumes a paused subscription |
+| `QuickActions.Reactivate` | Reactivates a canceled subscription and runs your reactivation workflow |
+| `QuickActions.RenewNow` | Places the next order now. If the payment needs confirming, such as with 3-D Secure, the portal asks the subscriber to complete it |
+| `QuickActions.Products` | Lists eligible upsell products, each with an `AddProductUrl` link that adds it to the subscription |
 
-- **Pause**
-- **Skip**
-- **Renew Now**
-- **Add Product**
-- **Reactivate** canceled subscription
-- **Resume** paused subscription
+<Warning>
+  `Skip` and `Pause` from an email don't run your [workflows](/workflows/workflows-overview) for skipping and pausing, so subscribers don't see the retention offers they would see in the Customer Portal. To show those offers, link to the subscription with `QuickLinks.ViewSubscription` instead.
+</Warning>
 
-## Add Product
+## Upsell products
 
-The `AddProduct` feature can be used by your subscribers to add products included in Juo Upsell campaigns to their next renewal. Merchants can display product details such as the product's image, price, and title in the email.
+`QuickActions.Products` lists the products from your active [upsell campaigns](/upsells) that add to the subscription. Buy-now campaigns aren't included. Each product has these properties:
 
-Product properties can be found inside of the `Products` array. Each product entry contains the following fields:
+| Property | Description |
+| :-- | :-- |
+| `AddProductUrl` | Link that adds 1 unit to the subscription |
+| `Title` | Product and variant name |
+| `CurrentPrice` | Price with the upsell discount |
+| `BasePrice` | Price without the discount |
+| `ImageUrl` | Product image |
+| `VariantId` | Shopify variant ID |
+| `AvailableForSale` | Whether the variant can be sold now |
 
-- **AddProductUrl**: The URL for adding a product to cart.
-- **Title**: The name of the product.
-- **CurrentPrice**: The discounted price, if applicable.
-- **BasePrice**: The original price of the product.
-- **ImageUrl**: A URL for the product image.
-- **VariantId**: The Shopify variant ID for the product.
-- **AvailableForSale**: A boolean indicating if the product is in stock.
+A product offered as one-time is added to the next order only. A product offered as a subscription is added to every order. If the product is already on the subscription, the portal says so and adds nothing.
 
-To display the image of the first product in the array, use the following key:
+## Use the links in your emails
 
-`{{ event.QuickActions.Products.0.AddProductUrl|default:'' }}`
+Add the property to a link or button in your email. To see the values for a subscriber, preview the email with a recent Juo event: in Klaviyo, switch the email editor to preview mode; in Customer.io, preview the campaign with a recent event.
 
-Example email template that displays all items in the Upsell campaign:
+<Tabs>
+  <Tab title="Klaviyo">
+    ```html
+    <a href="{{ event.QuickLinks.ChangeBillingDate }}">Change your delivery date</a>
+    <a href="{{ event.QuickActions.Skip }}">Skip next delivery</a>
+    
+    {% for product in event.QuickActions.Products %}
+      {% if product.AvailableForSale %}
+        <img src="{{ product.ImageUrl|default:'' }}" alt="{{ product.Title }}" width="100">
+        <p>{{ product.Title }}: {{ product.CurrentPrice }}</p>
+        <a href="{{ product.AddProductUrl }}">Add to next delivery</a>
+      {% endif %}
+    {% endfor %}
+    ```
+  </Tab>
+  <Tab title="Customer.io">
+    ```html
+    <a href="{{ trigger.QuickLinks.ChangeBillingDate }}">Change your delivery date</a>
+    <a href="{{ trigger.QuickActions.Skip }}">Skip next delivery</a>
+    
+    {% for product in trigger.QuickActions.Products %}
+      {% if product.AvailableForSale %}
+        <img src="{{ product.ImageUrl }}" alt="{{ product.Title }}" width="100">
+        <p>{{ product.Title }}: {{ product.CurrentPrice }}</p>
+        <a href="{{ product.AddProductUrl }}">Add to next delivery</a>
+      {% endif %}
+    {% endfor %}
+    ```
+  </Tab>
+</Tabs>
 
-```html
-{% if event.QuickActions.Products|length > 0 %}
-  <table
-    role="presentation"
-    cellspacing="0"
-    cellpadding="0"
-    border="0"
-    width="100%"
-    style="font-family: sans-serif;"
-  >
-    <tr>
-      <td style="padding: 20px 0; text-align: center;">
-        <h2 style="margin-bottom: 20px;">Special Add-ons for Your Next Delivery</h2>
-        {% for product in event.QuickActions.Products %}
-          {% if product.AvailableForSale %}
-            <table
-              role="presentation"
-              cellspacing="0"
-              cellpadding="0"
-              border="0"
-              width="100%"
-              style="margin-bottom: 30px; border-collapse: collapse;"
-            >
-              <tr>
-                <td style="width: 100px; padding: 10px;">
-                  <img
-                    src="{{ product.ImageUrl|default:'' }}"
-                    alt="{{ product.Title|default:'Product' }}"
-                    width="100"
-                    style="border-radius: 6px; display: block;"
-                  >
-                </td>
-                <td style="padding: 10px; text-align: left; vertical-align: top;">
-                  <p style="margin: 0; font-weight: bold;">{{ product.Title }}</p>
-                  {% if product.CurrentPrice < product.BasePrice %}
-                    <p style="margin: 4px 0;">
-                      <span style="color: #999; text-decoration: line-through;">{{ product.BasePrice }}</span>
-                      <span style="font-weight: bold;">{{ product.CurrentPrice }}</span>
-                    </p>
-                  {% else %}
-                    <p style="margin: 4px 0; font-weight: bold;">
-                      {{ product.CurrentPrice }}
-                    </p>
-                  {% endif %}
-                  <a
-                    href="{{ product.AddProductUrl }}"
-                    style="display: inline-block; margin-top: 10px; padding: 10px 16px; background-color: #3727F4; color: white; text-decoration: none; border-radius: 4px;"
-                  >
-                    Add to next delivery
-                  </a>
-                </td>
-              </tr>
-            </table>
-          {% endif %}
-        {% endfor %}
-      </td>
-    </tr>
-  </table>
-{% else %}
-  <p style="text-align: center;">No add-ons available at the moment.</p>
-{% endif %}
-```
+Show a link only where it applies. For example, use `Resume` in emails to paused subscribers and `Reactivate` in emails to canceled ones.
 
----
+HubSpot receives only the subscription link, as `portal_url` on **Billing Failed Subscription** and the invoice events. See the [HubSpot integration](/hubspot-integration).
 
-## Klaviyo synchronization
+## Related pages
 
-Quick action parameters are sent to Klaviyo with each trigger:
-
-- Started Subscription
-- Paused Subscription
-- Skipped Subscription
-- Renewed Now Subscription
-- Canceled Subscription
-- Upcoming Renewal Subscription
-- Billed Subscription
-- Billing Failed Subscription
-- Billing Requires Action Subscription
-- Product Out Of Stock Subscription
-
-For more information check our [Klaviyo integration guide](/klaviyo-integration)
+- [Renewal reminders](/renewal-reminders)
+- [Recover failed payments](/failed-payments)
+- [Upsells for subscriptions](/upsells-for-subscriptions)

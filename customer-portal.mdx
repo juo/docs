@@ -43,6 +43,27 @@ Changes apply from the next renewal. A payment method update sends a secure link
 
 To move the next renewal of a single product, subscribers open **Edit product** and pick a date in the **Next renewal** field. They can choose any date from tomorrow up to two cycles of the selected delivery frequency ahead. The field appears only when **change renewal date** is turned on.
 
+A product with its own renewal date keeps its delivery frequency. If its date is more than 24 hours from the other products' dates, it renews as a separate order, with its own shipping calculation. To ship it with the rest again, move its date to match theirs.
+
+Changing the delivery frequency doesn't move the next renewal date that's already scheduled; the new frequency sets the gap after it. If the new plan renews on a fixed day, the next renewal moves to the first matching day on or after the scheduled date.
+
+### Paused, canceled and failed subscriptions
+
+Subscribers can also change a subscription that is not active, so it is set up before it is resumed or reactivated. They can change its renewal date, frequency, products, payment method and delivery details.
+
+| Status | Editable in the portal |
+| --- | --- |
+| Paused | Always |
+| Canceled | Only when **Reactivate cancelled subscription** is turned on |
+| Failed | Only when **Reactivate failed-payment subscription** is turned on |
+| Expired | Never |
+
+On a subscription that is not active:
+
+- A new renewal date takes effect only once the subscription is active again.
+- Subscribers can't remove the last product. The portal shows **The last product can only be removed while your subscription is active.**
+- Removing a product skips the cancellation flow and its retention offers.
+
 ## Choose what subscribers can change
 
 In Juo, go to **Settings** → **Customer Portal** to turn each action on or off:
@@ -51,7 +72,17 @@ In Juo, go to **Settings** → **Customer Portal** to turn each action on or off
 - **Product editing**: add, remove, swap, change quantity or variant.
 - **Excluded products**: hide products from the portal. Turn on **auto-exclude new products** if you add products often.
 
+**Edit delivery frequency** shows subscribers the option to change their frequency. They choose from the frequencies available for the products in their subscription. Turn on **Set custom delivery frequency** to also let them set their own, in days, weeks or months, as long as it's at least every 7 days.
+
 Anything you turn off, subscribers need to ask your support team for.
+
+### Let subscribers switch to local pickup
+
+Turn on **Allow switching to local pickup** to let subscribers replace shipping with free pickup at one of your Shopify locations. It's off by default and works only while **Change delivery method** is on. Turning **Change delivery method** off also turns local pickup off.
+
+The first time you save it, Juo asks you to authorize access to your locations in Shopify. If you skip that step, click **Authorize in Shopify** next to the setting.
+
+Subscribers then see **Pick up in store** when they change the delivery method of an active or paused subscription that's shipped. The list shows your active locations that have local pickup turned on in Shopify's shipping settings, limited to the country the subscription is delivered to. To offer a location, turn on local pickup for it in Shopify.
 
 <Note>
   If a plan has a minimum number of renewals, subscribers can't cancel, pause or skip until they reach it. The portal tells them how many renewals are left.
@@ -61,13 +92,7 @@ Turn on **redeem discount codes** only if you share codes that work on subscript
 
 ## Make it look like your store
 
-The portal picks up your store's fonts and colors. Under **Settings** → **Customer Portal**, you can fine-tune colors and button shapes.
-
-For more control, turn on the **block-based Customer Portal** in the same settings. You then design the portal in the [Editor](/editor): reorder sections, add banners and upsells, change texts and translations, and preview everything with a real subscriber's data before you publish.
-
-<Tip>
-  Added custom links or code to your current portal? Contact [support@juo.io](mailto:support@juo.io) before you switch, so we can move them to blocks for you.
-</Tip>
+The Customer Portal is built from blocks, and you design it in the [Editor](/editor). Set colors and corner shapes in its global styles, reorder sections, add banners and upsells, change texts and translations, and preview everything with a real subscriber's data before you publish.
 
 ## Go further
 
@@ -81,7 +106,7 @@ For more control, turn on the **block-based Customer Portal** in the same settin
   </Card>
 
   <Card title="Design the portal in the Editor" icon="paintbrush" href="/editor">
-    Every block, style and setting of the block-based portal.
+    Every block, style and setting of the portal.
   </Card>
 
   <Card title="Build your own blocks" icon="code" href="https://juo.dev/docs/blocks/overview">

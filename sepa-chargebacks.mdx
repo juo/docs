@@ -5,6 +5,7 @@ keywords:
   - "SEPA chargeback"
   - "chargeback recovery"
   - "AM04"
+  - "MD06"
   - "insufficient funds"
   - "SEPA dunning"
   - "Klaviyo"
@@ -26,11 +27,13 @@ With **Enable chargeback dunning flow** on, chargebacks with a reason you select
 
 1. Juo creates a new draft order for the failed payment.
 2. The **Chargeback Subscription** event sent to Klaviyo includes a Shopify checkout link for that order, in the `event.paymentLink` property.
-3. When the customer pays, Juo reactivates the subscription.
+3. When the customer pays, Juo creates a Shopify order and reactivates the subscription if it's **Failed**. Canceled subscriptions stay canceled.
 
-Build a Klaviyo flow triggered by **Chargeback Subscription** that asks the customer to complete the payment. See the [Klaviyo integration](/klaviyo-integration).
+Juo creates the payment link when it processes the chargeback, using your recovery settings at that moment. Chargebacks processed before you turned on a reason don't get one.
 
-If the customer asked their bank for the refund, consider whether to ask them to pay again.
+Build a Klaviyo flow triggered by **Chargeback Subscription** that asks the customer to complete the payment. To stop the flow once the customer pays, add the flow filter **Placed Order** zero times since starting this flow. See the [Klaviyo integration](/klaviyo-integration).
+
+Chargebacks the customer requested from their bank (reason MD06) start the recovery flow only if you select **Refund Requested By End Customer (MD06)** in **Chargeback reasons**. It's off by default.
 
 ## Automatic retries for insufficient funds
 
@@ -43,3 +46,7 @@ For chargebacks with the reason insufficient funds (AM04), turn on **Enable auto
 5. If every retry fails, the payment method is revoked and the Chargeback Subscription event starts your Klaviyo flow.
 
 Many insufficient-funds chargebacks are temporary, so retries recover part of them without any action from the customer.
+
+<Note>
+  Automatic retries don't apply to payments made through Stripe. For a Stripe chargeback, Juo skips the retries and starts the [recovery flow](#sepa-chargebacks-recovery) right away, so the customer gets the payment link. Your **Revoke payment method** setting decides whether the payment method is revoked.
+</Note>

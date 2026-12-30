@@ -13,6 +13,10 @@ Choose what happens when a subscription renews with an out-of-stock item:
 - **Renew with out-of-stock items**: Renew and bill without interruption, including the out-of-stock items.
 - **Renew with in-stock items only**: Charge and ship the in-stock items on schedule. Juo skips the out-of-stock items and includes them in the next regular order.
 
+Juo checks whether each variant is available for sale in Shopify and, for tracked variants that can't be oversold, its quantity. It doesn't use your store's sold-out label.
+
+When a held renewal goes through, the next renewal is usually counted from that day. With fixed billing intervals, the original schedule stays.
+
 ### Renew with in-stock items only
 
 When you select this option, set a **Minimum in-stock share of the order value** from 1 to 100% (50% by default). If the in-stock items make up less than this share of the order's value, the renewal waits for full stock instead. Free items, such as gifts, don't count toward the share.
@@ -34,6 +38,8 @@ When product prices change in Shopify:
 - **Keep the initial price**: Existing subscription lines keep the price from when they were added.
 
 Changes apply to upcoming orders only.
+
+With **Update to the new price**, subscriptions follow changes to the variant's price in Shopify. Price list and purchase option edits don't update existing subscriptions. To apply edited plan prices, use **Pricing** → **Update subscription plan pricing** in [Bulk actions](/bulk-actions). Subscriptions with a **Set price** keep that price.
 
 ## One-time products price
 
@@ -90,7 +96,7 @@ Juo keeps these tags on the Shopify customer up to date as their subscriptions c
 | --- | --- | --- |
 | Customer with active subscription | `active_subscriber` | The customer has an active subscription. |
 | Customer with paused subscription | `paused_subscriber` | The subscription is paused. |
-| Customer with cancelled subscription | `cancelled_subscriber` | The subscription is cancelled. |
+| Customer with cancelled subscription | `cancelled_subscriber` | The subscription is canceled. |
 | Customer with failed subscription | `failed_subscriber` | The subscription failed, for example after payment retries ran out. |
 | Customer with expired subscription | `expired_subscriber` | The subscription reached its end. |
 
@@ -102,12 +108,28 @@ Juo keeps these tags on the Shopify customer up to date as their subscriptions c
 | Customer with renewed subscription | `recurring_subscriber` | The customer has an active subscription that has renewed at least once. |
 | Customer with at least 2 subscriptions | `returning_subscriber` | The customer is active again after having been an active subscriber before. |
 
+### Fixed tags
+
+Juo also adds the tags below in specific situations. They don't appear in the Admin Panel and you can't rename them, so you can rely on them in your Shopify automations.
+
+| Tag | Added to | When Juo adds it |
+| --- | --- | --- |
+| `subscription_prepaid` | Order | Orders created for a prepaid subscription, billed for several deliveries at once. |
+| `subscription_postpaid` | Order | Renewal orders of a postpaid subscription, billed after the delivery. |
+| `subscription_instant_order` | Order | Instant orders, which a customer places outside the regular renewal schedule. Juo also adds the order tag for each subscription (default `subscription`) and the subscription reference, but not the renewal or cycle tags. |
+| `from_subscription_chargeback` | Order | The replacement order Juo creates to retry a charge after a chargeback. |
+| `from_<order ID>` | Order | Orders created from another order: the order Juo creates for each delivery of a prepaid order, and the chargeback retry order. `<order ID>` is the Shopify ID of the original order. |
+| `chargeback` | Order | An order that received a chargeback. |
+| `subscription_intent` | Customer | A customer who bought subscription products as one-time items and is likely to subscribe. Juo uses this tag for the **Customers with subscription intent** segment in Shopify. |
+
 ## Copy initial order attributes
 
 Enable this to copy selected custom attributes from the customer’s **first order** onto the subscription. This is useful when a shipping app adds pickup-point codes after checkout.
 
 - Add the attribute **keys** to whitelist (only those keys are copied).
 - Existing subscription attributes are **never overwritten**.
+
+Subscription attributes are copied onto every renewal order, except keys that start with an underscore (`_`).
 
 Pair this with pickup-point integrations when attributes must persist onto renewals. See [Shipping setup](/shipping-setup#choose-your-setup).
 

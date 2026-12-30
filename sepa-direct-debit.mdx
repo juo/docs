@@ -18,7 +18,7 @@ SEPA Direct Debit lets you collect subscription renewals directly from a custome
 
 1. **First order.** The customer pays with a bank payment such as iDEAL or Bancontact. Juo creates a SEPA mandate through your payment provider at the same time, with no extra charge. The provider emails the mandate confirmation to the customer.
 2. **Renewals.** Juo starts a SEPA Direct Debit payment on each renewal date using the mandate.
-3. **Confirmation.** SEPA payments take 2 to 5 working days to confirm and don't process on weekends or bank holidays. Juo creates the renewal order only after the payment is confirmed, so you don't ship unpaid orders.
+3. **Confirmation.** SEPA payments usually take about two working days to confirm, and can take longer. They don't process on weekends or bank holidays, so renewals due then take longer to confirm. Juo creates the renewal order only after the payment is confirmed, so you don't ship unpaid orders.
 
 Because of this delay, orders can be created a few days after the renewal date. Use [Payment timing](#payment-timing) to keep deliveries on schedule.
 
@@ -45,8 +45,8 @@ Turn on **Custom payment title** to replace the default description customers se
 Choose what happens when a SEPA payment is charged back: 
 
 - **Enable chargeback dunning flow** creates a new draft order and sends a payment link to Klaviyo, so you can ask the customer to pay.
-- **Chargeback reasons** decide which reasons start the flow. Only reasons that allow contacting the customer can be selected.
-- **Enable auto-retry via mandate** retries insufficient-funds chargebacks with the existing mandate before sending the payment link. Set **Maximum retries** between 1 and 10. The default is 3.
+- **Chargeback reasons** decide which reasons start the flow. Only reasons that allow contacting the customer can be selected. **Refund Requested By End Customer (MD06)** is off by default. Select it only if you want to send a payment link to customers who asked their bank to return the payment.
+- **Enable auto-retry via mandate** retries insufficient-funds chargebacks with the existing mandate before sending the payment link. Set **Maximum retries** between 1 and 10. The default is 3. Auto-retry doesn't apply to payments made through Stripe, so those customers get the payment link right away.
 - **Revoke payment method** after an insufficient-funds chargeback avoids repeated chargeback fees. With auto-retry on, the payment method is revoked after the last retry.
 - **Set a product for draft orders** adds a virtual product to recovery draft orders instead of the original products.
 

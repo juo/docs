@@ -135,7 +135,8 @@
           {
             "group": "Analytics",
             "pages": [
-              "analytics"
+              "analytics",
+              "activity-log"
             ]
           },
           {
@@ -163,8 +164,7 @@
               {
                 "group": "Customer.io",
                 "pages": [
-                  "customerio-integration",
-                  "quick-actions-cio"
+                  "customerio-integration"
                 ]
               },
               "gorgias-integration",
@@ -652,6 +652,11 @@
     {
       "source": "/seasonal-campaigns-in-juo",
       "destination": "/seasonal-campaigns",
+      "permanent": true
+    },
+    {
+      "source": "/quick-actions-cio",
+      "destination": "/quick-actions",
       "permanent": true
     }
   ]

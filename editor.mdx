@@ -6,8 +6,6 @@ description: "Design the Customer Portal with blocks: layout, global styles, tra
 
 The **Editor** is a visual customization tool available for admins and developers. Use it to design how subscribers see and interact with the Customer Portal, create custom blocks, and match the whole subscription experience to your brand.
 
-Enable the **block-based Customer Portal** under **Settings → Customer Portal** before using the Editor.
-
 <Info>
   This page is a full reference. For what the portal does and which settings matter first, start with [Customer Portal](/customer-portal).
 </Info>
@@ -52,30 +50,33 @@ Some text can also be edited **directly in the preview**. Click the text in the 
 Add conditions to a block to show it only on some days or to some subscribers. For example, show a welcome banner only on a subscription's first order, a loyalty offer to customers who have spent more than a set amount, or a seasonal campaign tile only between two days.
 
 1. Select a top-level block on the page. Blocks nested inside another block don't have conditions; add the condition to the block that contains them.
-2. In the **Controls** tab, find **Conditions** and click **Add**.
-3. Under **Show when the**, pick a field, an operator and a value.
-4. To combine conditions, click **Add condition**. With two or more conditions, choose **When all conditions are met** or **When any condition is met** above them. Each extra row then reads **and the** or **or the**.
-5. **Publish** to make the conditions live.
+2. In the **Controls** tab, find **Conditions** and click **+ Add condition**.
+3. Pick a field from the list. Type in **Search fields** to filter it. Fields are grouped under **Subscription**, **Customer** and **Date**.
+4. Choose an operator, set the value, and click **Done**.
+5. To combine conditions, click **+ Add condition** again. With two or more conditions, the panel reads **Show this block when [all/any] of these are true:**. Choose **all** to require every condition, or **any** to show the block when one of them is met.
+6. **Publish** to make the conditions live.
+
+Each condition shows as a one-line summary, such as "Subscription cycle is at least 3". Click a summary to edit it, or click the remove icon on the row to delete it. While editing, you can also click **Remove**.
 
 | Field                           | What it compares                                                                                                          |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **subscription cycle**          | The subscription's current cycle. Cycle 1 is the first order.                                                             |
-| **subscription status**         | **Active**, **Paused**, **Canceled**, **Expired** or **Failed**.                                                          |
-| **number of products**          | How many products the subscription contains.                                                                              |
-| **subscription age in days**    | Days since the subscription was created.                                                                                  |
-| **subscription value**          | The subscription's total after discounts, in the subscription's currency.                                                 |
-| **payment method**              | **Card**, **PayPal**, **Shop Pay**, **SEPA Direct Debit**, **BLIK**, **Recurring BLIK**, **MB WAY** or **Bacs Direct Debit**. |
-| **customer's number of orders** | Every order the customer placed, not only this subscription's.                                                            |
-| **customer's total spend**      | The sum of all the customer's order totals.                                                                               |
-| **date**                        | Today's date, compared with a day you pick.                                                                               |
+| **Subscription cycle**          | The subscription's current cycle. Cycle 1 is the first order.                                                             |
+| **Subscription status**         | **Active**, **Paused**, **Canceled**, **Expired** or **Failed**.                                                          |
+| **Number of products**          | How many products the subscription contains.                                                                              |
+| **Subscription age in days**    | Days since the subscription was created.                                                                                  |
+| **Subscription value**          | The subscription's total after discounts, in the subscription's currency.                                                 |
+| **Payment method**              | **Card**, **PayPal**, **Shop Pay**, **SEPA Direct Debit**, **BLIK**, **Recurring BLIK**, **MB WAY** or **Bacs Direct Debit**. |
+| **Customer's number of orders** | Every order the customer placed, not only this subscription's.                                                            |
+| **Customer's total spend**      | The sum of all the customer's order totals.                                                                               |
+| **Date**                        | Today's date, compared with a day you pick.                                                                               |
 
-Number fields use **is equal to**, **is not equal to**, **is higher than**, **is at least**, **is lower than** or **is at most**. Status and payment method use **is** or **is not**. Date uses **is on or after**, **is on or before**, **is before** or **is after**.
+Number fields offer **=**, **≠**, **>**, **≥**, **&lt;** and **≤** buttons, which read as is, is not, is more than, is at least, is less than and is at most. Status and payment method use **is** or **is not**. Date uses **From**, **Until**, **Before** or **After**.
 
-The picked day counts as a whole day, from midnight to midnight in your shop's time zone, so the block appears and disappears at the same moment for every shopper. To show a block between two days, add two date conditions with **When all conditions are met**: **is on or after** the first day and **is on or before** the last day. To bring back another block outside those days, give it **is before** the first day and **is after** the last day with **When any condition is met**. If no day meets all of a block's date conditions, the Editor warns that the block is never shown.
+To show a block between two days, pick **Date range** in the field list and set the **From** and **To** days. A new range starts today and ends 30 days later. The row then reads, for example, "Date from 1 Dec 2026 to 31 Dec 2026". **Date range** is offered only while the block needs all of its conditions to be met. Each day counts whole, from midnight to midnight in your shop's time zone, so the block appears and disappears at the same moment for every shopper. If no day meets all of a block's date conditions, the Editor warns that the block is never shown.
 
-To remove a condition, click the remove icon next to it. Blocks without conditions are always shown. If a block has a condition set outside the Editor, the section reads "Shown when a condition set outside the editor is met." Click **Remove** to clear it.
+Blocks without conditions are always shown. If a block has a condition set outside the Editor, the section reads "Shown when a condition set outside the editor is met." Click **Remove** to clear it.
 
-The Customer Portal checks each condition against the subscription the customer is viewing and the signed-in customer. A condition that can't be answered on a page passes. With **When all conditions are met**, the other conditions still apply; with **When any condition is met**, the block is shown. For example, on the Login page or the subscriptions list there is no subscription to check, so subscription conditions don't hide the block there.
+The Customer Portal checks each condition against the subscription the customer is viewing and the signed-in customer. A condition that can't be answered on a page passes. When a block needs all of its conditions, the other conditions still apply; when any one is enough, the block is shown. For example, on the Login page or the subscriptions list there is no subscription to check, so subscription conditions don't hide the block there.
 
 In the Editor preview, a block hidden by a condition stays on the page, dimmed with a dashed outline and a **Hidden by condition** badge, so you can still select and edit it. Turn off **Show hidden blocks** under **Live data** to preview the page exactly as the selected preview customer sees it. The Editor remembers this choice in your browser.
 
@@ -124,6 +125,25 @@ A flexible renewal hub with status labels, next payment/delivery callouts, price
 ### Upsell
 
 Product recommendations carousel for add-ons, samples, and discounted items. Works with Upsells configured in Admin.
+
+### Instant product sale
+
+Sells one [buy-now upsell](/upsells#sell-an-upsell-as-a-separate-order) as a separate order, charged to the subscription's payment method. Juo adds this block under the **Header** on every subscription page. It stays hidden from customers until a buy-now upsell is live, so you don't need to add it yourself.
+
+| Setting | What it does |
+| --- | --- |
+| **Upsell campaign** | The buy-now upsell this block sells. **Default** sells your oldest buy-now upsell that is active and inside its schedule, and shows its name, for example **Default (Black Friday)**. Other campaigns are listed with their state when they aren't running: scheduled, ended or off. |
+| **Products quantity** | How many products the row shows, from 1 to 8. The rest open from **See more products**. |
+| **Theme** | **Light**, **Highlight** or **Inverted (dark)** |
+| **Product card style** | **Upsell (tick on the photo)** or **Shop (Add to order)** |
+| **Header layout** | Where the promo badge sits: **Stacked (badge above)**, **Split (badge beside)** or **Centered (badge as a sticker)** |
+| **Promo badge** | A color preset (Black, Red, Yellow or Coral), or your own background and text colors |
+
+The promo badge text comes from the campaign's discount, for example "20% off". During the campaign's last 7 days, the header also shows when it ends, for example "Ends tomorrow".
+
+The block has no text settings. To reword its header, use the **Translations** tab with the block selected. It shows only the text that fits the picked campaign: the badge for its kind of discount, and **Limited time** and **Ends in** only when the campaign has a schedule. To hide the badge, clear its text.
+
+In the Editor preview, if the preview customer can't buy from the campaign, the block shows sample products priced with the campaign's discount, and the block's settings say why. If there's no campaign at all, the Editor doesn't show the block.
 
 ### Upcoming order items
 

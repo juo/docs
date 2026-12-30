@@ -21,7 +21,7 @@ The **Editor** is a visual customization tool available for admins and developer
 | ---------------------------- | -------------------------------------------------------------------------------------------- |
 | **Live preview**             | Shows the Customer Portal as subscribers will see it. Click any block to select it.          |
 | **Desktop / mobile toggle**  | Check layout on phone-sized and desktop viewports. On mobile you can reorder blocks independently; use the couple control to make mobile match the desktop order again. |
-| **Page / workflow selector** | Switch between Login, Main subscription page, No subscriptions, workflows, and more.         |
+| **Page / workflow selector** | Switch between Login, Main subscription page, No subscriptions, overlays, workflows, and more. |
 | **Preview customer**         | Pick a real customer so renewal dates, products, and banners reflect real subscription data. |
 | **Right sidebar**            | Edit the selected block or global theme.                                                     |
 | **Publish**                  | Push all saved drafts live.                                                                  |
@@ -59,6 +59,26 @@ By default, the page contains two blocks:
 - **No subscriptions message**: tells the customer they don't have any subscriptions with your store and shows a **Go back to the store** button. The block has no settings.
 
 Add, reorder or remove blocks on this page the same way as on the Main page, then **Publish** to make the changes live.
+
+### Overlays
+
+Overlays are the panels that open over the Customer Portal when a subscriber changes part of a subscription. Select one under **Overlays** in the page selector to design it:
+
+- **Change next billing**: opens when a subscriber changes the renewal date. It starts with the **Renewal date form** block.
+- **Change delivery address**: opens when a subscriber changes the delivery address. It starts with the **Delivery address form** block.
+
+Overlays are listed only when you open the Editor directly, not from **Preview in Editor** in a workflow.
+
+The Editor shows the selected overlay at its real width, without the page behind it, and selects the overlay. The sidebar then lists the overlay's blocks in its composition list:
+
+- **Add**: Click **+** above the list and pick a block, for example to put a banner or a note above the form.
+- **Remove**: Click the delete icon on the block's row in the list, or delete the block in the preview.
+
+An overlay always keeps at least one block, so its last block has no delete option. The overlay's own close button does nothing in the Editor.
+
+<Warning>
+  You can remove an overlay's form block. The Editor doesn't warn you, and subscribers who open the overlay then see only your other blocks, with no way to make the change. While the form is missing, the add menu of that overlay offers it again.
+</Warning>
 
 ## Built-in blocks
 

@@ -1,264 +1,236 @@
 ---
 title: "Editor"
 sidebarTitle: "Editor"
-description: "Design the Customer Portal with blocks: layout, global styles, translations, workflow screens and custom blocks."
+description: "Customize the Customer Portal: arrange its blocks, match your brand, change texts and translations and design overlays and workflow screens."
+keywords:
+  - "editor"
+  - "customize customer portal"
+  - "blocks"
+  - "portal branding"
+  - "global styles"
+  - "translations"
+  - "overlays"
+  - "custom blocks"
 ---
 
-The **Editor** is a visual customization tool available for admins and developers. Use it to design how subscribers see and interact with the Customer Portal, create custom blocks, and match the whole subscription experience to your brand.
+The Editor is where you design what subscribers see in the Customer Portal: its layout, branding, texts and workflow screens. To open it, select **Editor** in the Juo menu.
 
-<Info>
-  This page is a full reference. For what the portal does and which settings matter first, start with [Customer Portal](/customer-portal).
-</Info>
+The Editor controls how the portal looks. What subscribers are allowed to do there, such as skip, pause or cancel, is set in **Settings** → **Customer Portal**. See [Choose what subscribers can change](/customer-portal#choose-what-subscribers-can-change).
 
-## Editor layout
+## How the Editor works
 
-<Frame>
-  ![Block Editor interface showing a Customer Portal preview with the Banner
-  block selected](/images/editor-preview.png)
+Every screen in the portal is made of **blocks**. You pick a screen, change its blocks and publish. Until then, subscribers keep seeing the last published version.
+
+<Frame caption="The Editor with a block selected: the preview on the left, the block's settings on the right">
+  ![Editor with the Upcoming items block selected in the preview and its settings in the sidebar](/images/editor-preview.png)
 </Frame>
 
-| Area                         | What it does                                                                                 |
-| ---------------------------- | -------------------------------------------------------------------------------------------- |
-| **Live preview**             | Shows the Customer Portal as subscribers will see it. Click any block to select it.          |
-| **Desktop / mobile toggle**  | Check layout on phone-sized and desktop viewports. On mobile you can reorder blocks independently; use the couple control to make mobile match the desktop order again. |
-| **Page / workflow selector** | Switch between Login, Main subscription page, No subscriptions, overlays, workflows, and more. |
-| **Preview customer**         | Pick a real customer so renewal dates, products, and banners reflect real subscription data. |
-| **Right sidebar**            | Edit the selected block or global theme.                                                     |
-| **Publish**                  | Push all saved drafts live.                                                                  |
-| **Home**                     | Return to the Admin dashboard or Workflows builder.                                          |
+| Area | What you use it for |
+| --- | --- |
+| **Page selector** (top left) | Choose the page, overlay or workflow to edit |
+| **Preview** | Select a block, or select a text to edit it in place |
+| **Desktop and mobile icons** | Check the screen at both sizes |
+| **Sidebar** | Change the selected block, or the whole page when no block is selected |
+| **Undo and redo** | Step back or forward through your recent changes |
+| **Publish** | Make your changes live |
 
 ### Sidebar tabs
 
-When you select a block (or the page root), the sidebar offers up to three tabs:
+| Tab | What you change there |
+| --- | --- |
+| **Controls** | The block's settings. With no block selected: the page's block list, called **Composition** |
+| **Styles** | The block's own colors and style options, on blocks that have them. With no block selected: the portal's [global styles](#global-styles) |
+| **Translations** | The block's texts in each language |
 
-1. **Controls**: Settings for that block: toggles, dropdowns, colors, and layout options.
-2. **Styles**: **Global theme** for the portal (available on the main page root): density, surface style, corner shapes, and colors.
-3. **Translations**: Override text for the current language at theme level or for the selected block.
+### Add, move and remove blocks
 
-Some text can also be edited **directly in the preview**. Click the text in the preview; it highlights as editable without using the sidebar.
+- **Add**: select **\+** next to **Composition** and choose a block. Built-in blocks are under **Blocks**, custom blocks under **My blocks** and partner blocks under **Integrations**.
+- **Move**: drag the block in the **Composition** list. If your portal uses the **Grid** layout, drag it in the preview instead.
+- **Remove**: select the block in the preview and delete it there.
 
-### Working with blocks
+In the **Grid** layout, blocks can have a different order on mobile. To make mobile follow the desktop order again, select the button that appears between the desktop and mobile icons, **Couple desktop and mobile**.
 
-- **Select**: Click a block in the preview.
-- **Add**: Use **Add block** on the page. Blocks are grouped as **Juo Blocks** (built-in), **My blocks** (your published custom blocks), and **Integrations** (partner blocks), when available.
-- **Reorder**: Drag blocks in the sidebar composition list.
-- **Remove**: Delete a block from the composition panel.
-- **Undo / redo**: Revert recent layout and style changes.
+### Preview with real data
+
+To work on the whole page instead of one block, select the empty area around the preview. With no block selected, choose a customer under **Live data** in the **Controls** tab. The preview then shows that customer's renewal dates, products and offers. You can also test actions and workflows there without changing the customer's subscription.
+
+Some blocks look different depending on the situation, for example after a failed payment. Select the block and use the **Block state** dropdown to check each version. This changes only your preview.
 
 ## Pages
 
-In the current version of the Editor, you can edit the Main Customer Portal view, the Login page view and the No subscriptions page. You can also edit views created by Workflows.
+| Page | When subscribers see it |
+| --- | --- |
+| **Login** | Before they log in. Built around the [Login](#login) block |
+| **Main** | When they manage a subscription. Most of your customization happens here |
+| **No subscriptions** | When they log in but have no subscriptions. Shows the header and a message with a **Go back to the store** button |
 
-### No subscriptions page
+The page selector also lists [overlays](#overlays) and [workflows](#workflow-steps), which open on top of these pages.
 
-Customers see the **No subscriptions** page when they log in to the Customer Portal without any subscriptions. Select **No subscriptions** in the page selector to design it. The preview always shows this page, whatever subscriptions the preview customer has.
+## Overlays
 
-By default, the page contains two blocks:
+Overlays are the panels that open when a subscriber changes part of a subscription. You can edit two:
 
-- **Header**: the same header block as on the Main page.
-- **No subscriptions message**: tells the customer they don't have any subscriptions with your store and shows a **Go back to the store** button. The block has no settings.
+| Overlay | Form block it contains |
+| --- | --- |
+| **Change next billing** | **Renewal date form** |
+| **Change delivery address** | **Delivery address form** |
 
-Add, reorder or remove blocks on this page the same way as on the Main page, then **Publish** to make the changes live.
-
-### Overlays
-
-Overlays are the panels that open over the Customer Portal when a subscriber changes part of a subscription. Select one under **Overlays** in the page selector to design it:
-
-- **Change next billing**: opens when a subscriber changes the renewal date. It starts with the **Renewal date form** block.
-- **Change delivery address**: opens when a subscriber changes the delivery address. It starts with the **Delivery address form** block.
-
-Overlays are listed only when you open the Editor directly, not from **Preview in Editor** in a workflow.
-
-The Editor shows the selected overlay at its real width, without the page behind it, and selects the overlay. The sidebar then lists the overlay's blocks in its composition list:
-
-- **Add**: Click **+** above the list and pick a block, for example to put a banner or a note above the form.
-- **Reorder**: Drag blocks in the list or in the preview.
-- **Remove**: Click the delete icon on the block's row in the list, or delete the block in the preview.
-
-An overlay always keeps at least one block, so its last block has no delete option. The overlay's own close button does nothing in the Editor.
+Add blocks above or below the form to give subscribers context, for example a banner with your order cutoff time or a note about delivery areas. You can add, move and remove blocks in the **Composition** list.
 
 <Warning>
-  You can remove an overlay's form block. The Editor doesn't warn you, and subscribers who open the overlay then see only your other blocks, with no way to make the change. While the form is missing, the add menu of that overlay offers it again. Each form block is offered only in its own overlay.
+  Keep the form block. Without it, subscribers can open the overlay but can't change their renewal date or address, and the Editor doesn't warn you. If you deleted it, select **\+** in the same overlay to add it back.
+</Warning>
+
+## Workflow steps
+
+Steps that show something to subscribers, such as a poll or a discount offer in a cancellation flow, can be designed in the Editor too. Choose the workflow in the page selector, or open the step in the [workflow builder](/workflows/workflows-overview) and select **Preview in Editor**.
+
+Each of these steps has an **action block**: the part subscribers respond to.
+
+| Purpose | Action blocks |
+| --- | --- |
+| Make an offer | Discount, free gift, pause, delay renewal, swap product, renew now, change frequency, reactivation, offer selection, custom offer |
+| Ask a question | Poll, choice, feedback |
+| Show a message | Content, confirmation |
+
+The Editor changes how a step looks. The offer itself, and what happens after each answer, is set in the workflow builder. Publishing in the Editor doesn't publish the workflow.
+
+### Add blocks to a workflow step
+
+You can place other blocks around the action block, for example a banner above a discount offer.
+
+1. Choose the workflow in the page selector.
+2. In the **Block state** dropdown, choose the step to edit. A workflow can have several steps, and this dropdown switches between them.
+3. Select **\+** next to **Composition** and choose a block. It's added to this step only.
+4. Drag the blocks in the list into the order you want.
+5. Select **Publish**.
+
+In workflows that start with `Subscription cancellation requested`, you can also add **Cancellation summary (compact)**.
+
+### Replace the action block
+
+If your developers built a custom block for a step, you can delete the action block to replace the built-in step UI with a custom block. The custom block must send the subscriber's answer to the workflow, so check this with your developers first.
+
+To bring the action block back, select **\+** in that step and choose it under **This step**. It returns with the settings from the workflow, such as the discount amount or the poll answers. Style changes you made to the deleted block in the Editor aren't restored.
+
+<Warning>
+  Without the action block, subscribers have no built-in way to respond. If your custom block doesn't handle the answer, all they can do is close the step, which ends the workflow. A feedback step marked as required also becomes optional: subscribers can close it without answering.
 </Warning>
 
 ## Built-in blocks
 
-These are the standard blocks you can add, remove, and configure on the **Main** subscription page.
+These blocks are ready to use on the **Main** page. Blocks with more to set up are described below the table.
 
-### Header
+| Block | What subscribers see |
+| --- | --- |
+| [Account header](#account-header) | A greeting and the portal's navigation links |
+| [Banner](#banner) | Your own message with text, an image and a button |
+| [Instant product sale](#instant-product-sale) | Products to buy now, as an order separate from the subscription |
+| **Subscription notifications** | Alerts about the subscription, such as a recent renewal, a payment being processed or a renewal that failed because a product is out of stock |
+| **Upcoming renewal** | The next renewal date and payment, the price breakdown and actions such as skip, renew now and pause |
+| **Upsell offer** | Products to add to the subscription or the next order, from your [Upsells](/upsells) |
+| **Upcoming items** | The products in the next order, with buttons to change, swap or remove them, add products and add a discount code |
+| **Customer subscriptions** | Products from all their active and paused subscriptions, with a link to switch between subscriptions |
+| **Payment method** | The saved payment method, with an option to update it |
+| **Delivery section** | The delivery address and delivery method, with options to change them |
+| **Subscription history** | A timeline of placed orders, payment attempts and shipments |
+| **Orders list** | Orders with their payment and delivery status |
+| **Discount code** | A field to enter a discount code, and the codes already applied. See [Discounts](/discounts) |
 
-Top of the portal: greeting, subtitle, and navigation actions.
+### Account header
 
-- Edit greeting and subtitle inline
-- Show or hide the customer name
-- Choose menu layout: links or icon menu
-- Reorder built-in actions (e.g. View orders, Log out) and add up to two **custom links** (label + URL)
+| Setting | What you can do |
+| --- | --- |
+| **Customer name** | Show or hide the name after the greeting |
+| **Menu format** | Show the navigation as **Links** or behind an **Icon** |
+| **Actions** | Reorder **Log out** and **View orders**, hide **View orders** and add up to 2 links of your own |
+
+To change the greeting or subtitle, select the text in the preview.
 
 ### Banner
 
-A custom banner that can contain text, media, and applicable discount codes. Controls let you change presets, height, alignment, image placement, and CTA URL.
+Start with **Layout preset**: it decides which other settings you see.
 
-For media banners you can set **Media fill** (Cover, Contain, Original, Fill width, Fill height) and **Media alignment**, with separate values for desktop and mobile when needed.
+| Preset | Image |
+| --- | --- |
+| **Basic**, **Compact** | Optional: set **Background** to **Image** |
+| **Enhanced** | Next to the text, on the left or right |
+| **Full** | Behind the text |
 
-### Renewal summary
+**Media fill** and **Media alignment** control how the image is cropped and positioned. The image, its fill and alignment and the banner height have separate settings for desktop and mobile.
 
-A flexible renewal hub with status labels, next payment/delivery callouts, price breakdown, and actions (skip, renew now, pause, and more).
-
-### Upsell
-
-Product recommendations carousel for add-ons, samples, and discounted items. Works with Upsells configured in Admin.
+The button's **Url** can open a page or add a product to the subscriber's subscription. To add a product, enter `juo://add-item?variant=<variantId>&quantity=1` with the Shopify variant ID.
 
 ### Instant product sale
 
-Sells one [buy-now upsell](/upsells#sell-an-upsell-as-a-separate-order) as a separate order, charged to the subscription's payment method. Juo adds this block under the **Header** on every subscription page. It stays hidden from customers until a buy-now upsell is live, so you don't need to add it yourself.
+This block sells products from a [buy-now upsell](/upsells#sell-an-upsell-as-a-separate-order), called a campaign here. Subscribers pay with the subscription's payment method and get a separate order.
+
+The block is already on the **Main** page, below the header. Subscribers see it only while a campaign they can buy from is running.
 
 | Setting | What it does |
 | --- | --- |
-| **Upsell campaign** | The buy-now upsell this block sells. **Default** sells your oldest buy-now upsell that is active and inside its schedule, and shows its name, for example **Default (Black Friday)**. Other campaigns are listed with their state when they aren't running: scheduled, ended or off. |
-| **Products quantity** | How many products the row shows, from 1 to 8. The rest open from **See more products**. |
-| **Theme** | **Light**, **Highlight** or **Inverted (dark)** |
-| **Product card style** | **Upsell (tick on the photo)** or **Shop (Add to order)** |
-| **Header layout** | Where the promo badge sits: **Stacked (badge above)**, **Split (badge beside)** or **Centered (badge as a sticker)** |
-| **Promo badge** | A color preset (Black, Red, Yellow or Coral), or your own background and text colors |
+| **Upsell campaign** | Sets which campaign the block sells. **Default** uses your oldest active campaign that is within its schedule |
+| **Products quantity** | Sets how many products show at first, from 1 to 8 (4 by default). The rest open from **See more products** |
+| **Theme**, **Product card style**, **Header layout** | Set the block's colors, the product cards and the position of the promo badge |
+| **Promo badge** | Sets the badge colors |
 
-The promo badge text comes from the campaign's discount, for example "20% off". During the campaign's last 7 days, the header also shows when it ends, for example "Ends tomorrow".
+The badge shows the campaign's discount, for example "20% off". In the last 7 days, the header also shows when the campaign ends, for example "Ends tomorrow".
 
-The block has no text settings. To reword its header, use the **Translations** tab with the block selected. It shows only the text that fits the picked campaign: the badge for its kind of discount, and **Limited time** and **Ends in** only when the campaign has a schedule. To hide the badge, clear its text.
+Edit the header texts in the **Translations** tab. You see only the texts the selected campaign uses, so the end date text isn't shown if the campaign has no schedule. To hide the badge, clear its text.
 
-In the Editor preview, if the preview customer can't buy from the campaign, the block shows sample products priced with the campaign's discount, and the block's settings say why. If there's no campaign at all, the Editor doesn't show the block.
-
-### Upcoming order items
-
-Line items for the next scheduled order. Customers can change products and add a discount code.
-
-### Customer subscriptions
-
-Shows the customer's other subscriptions when they have more than one.
-
-### Payment method
-
-Section designed to view or update the payment method on file.
-
-### Delivery section
-
-Shows shipping and delivery address details.
-
-### Subscription history
-
-Shows past orders and billing history for the subscription.
+If the customer under **Live data** can't buy from the campaign, the preview shows sample products with the campaign's discount. The sidebar tells you the reason, for example that the campaign has ended. With no campaign to sell, the block doesn't appear in the preview.
 
 ### Login
 
-This block is dedicated for the Customer Portal login page. It allows you to customize the email sign-in flow and optional social providers. Many labels, buttons, and error messages support inline editing. Use **presets** to preview steps: email entry, code verification, validation errors, and social redirect.
+This block belongs on the **Login** page.
 
-### Discount
+| Setting | What you can do |
+| --- | --- |
+| **Login options** | Offer email, social login or both, in the order you choose |
+| **Social login methods** | Offer Google, Facebook or both |
 
-Discount-related UI. See [discounts](/discounts) for setup details.
-
-## Workflow action blocks
-
-When you use [Workflows](/workflows/workflows-overview) for retention, cancellation saves, dunning, polls, and similar flows, each interactive step has a matching **action block** in the flow overlay.
-
-| Block purpose | Examples                                                                             |
-| ------------- | ------------------------------------------------------------------------------------ |
-| Offers        | Discount, free gift, pause, delay renewal, swap product, renew now, change frequency |
-| Input         | Poll, choice buttons, collect feedback, offer selection                              |
-| Content       | Show content, show confirmation                                                      |
-
-Open a workflow in the builder and click **Preview in Editor** to customize how that step looks to subscribers.
-
-### Add blocks to a workflow step
-
-In the full Editor, you can put your own blocks around a step's action block, for example a banner or a note above a discount offer. Select the workflow in the page selector. The Editor selects the workflow, and the sidebar title shows the workflow's name and the step on screen, for example "Cancellation flow · Offer discount".
-
-The composition list shows the blocks of that step only. To edit another step, pick it in the **Block state** dropdown. Add, reorder and remove blocks the same way as in an [overlay](#overlays): click **+** above the list, drag blocks in the list or the preview, or click the delete icon on a block's row. A step always keeps at least one block.
-
-You can also delete the step's action block, for example to answer the step with a custom block of your own. While the step has no action block, the add menu offers it again under **This step**, with the step's settings.
-
-The add menu offers **Cancellation summary (compact)** only in steps of workflows triggered by `Subscription cancellation requested`.
-
-The Editor shows the step at its real width, without the page behind it. The step's close button does nothing in the Editor.
-
-Blocks you add to a step show in every run of that step once you **Publish**.
-
-<Warning>
-  A step marked as required hides its close button only while it holds its action block. If you delete the action block, subscribers can close the step without answering it, and closing it ends the flow.
-</Warning>
+Logging in by email has two steps: entering the email address, then the code. Use **Block state** to switch between the steps and their error messages, and edit the texts of each.
 
 ## Global styles
 
-At the **Main** page root, the **Styles** tab controls the theme applied across all blocks:
+Global styles apply to the whole portal. Set them before you style individual blocks, so you have less to adjust later. Open the **Main** page with no block selected and go to the **Styles** tab.
 
-| Setting               | What it changes                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| **Layout type**       | **One column** (classic stacked layout) or **Grid** (flexible canvas). Grid is opt-in; you can switch back anytime. Under Grid, block order is spatial rather than a simple list drag. |
-| **Volume**            | Compact, comfort, or spacious spacing                                                              |
-| **Surface style**     | Bare, ghost, tinted, solid, or layered cards                                                       |
-| **Corners**           | Sharp, soft, round, or pill shapes for cards                                                       |
-| **Button corners**    | Sharp, round, or circle                                                                            |
-| **Thumbnail corners** | Product image rounding                                                                             |
-| **Theme**             | Preset (neutral / warm / cool) or **custom colors**                                                |
-| **Custom colors**     | Accent, secondary, tint, callout background, success, error, information, warning, page background |
+| Setting | What it changes | Options |
+| --- | --- | --- |
+| **Volume** | Spacing in and between blocks | Compact, Comfort, Spacious |
+| **Style** | Card backgrounds and borders | Bare, Ghost, Tinted, Solid, Layered |
+| **Corners** | Card corners | Sharp, Soft, Round, Pill |
+| **Button corners** | Button corners | Sharp, Round, Circle |
+| **Thumbnail corners** | Product image corners | Sharp, Round, Circle |
+| **Theme** | Colors | Preset (Neutral, Warm or Cold), Custom |
+| **Layout** → **Type** | Arrangement of blocks on the page | **One column** or **Grid** |
 
-Global styles are saved and published together with block layouts when you **Publish**.
+With either **Theme** option you can set the accent, secondary, background, success, error, information and warning colors. **Custom** also lets you set the tint and callout colors.
 
-<Tip>
-  Start with global styles so colors and spacing match your brand, then tuneindividual blocks.
-</Tip>
+**One column** stacks blocks in a single list. **Grid** lets you resize blocks and place them side by side. You can switch back to **One column** at any time.
 
 ## Translations
 
-The **Translations** tab lets you:
+To change a block's texts in another language:
 
-- Switch **locale** (language) for editing
-- Override theme-wide strings
-- Override strings for the **selected block** only
+1. Select the block and open the **Translations** tab.
+2. Choose the language under **Locale**.
+3. Edit the texts under **Translatable content**.
 
-If you don't override a string, the default translation is used. Overrides are stored per locale and published with the rest of your theme.
+Your changes apply to that block and language only. Texts you don't change keep Juo's default translation.
 
-## Draft and publish
+## Publish your changes
 
-| Concept                 | Behavior                                                                                            |
-| ----------------------- | --------------------------------------------------------------------------------------------------- |
-| **Draft**               | Your work in progress; subscribers still see the last **published** version.                        |
-| **Auto-save**           | Layout, global styles, and translation drafts save as you edit.                                     |
-| **Unpublished changes** | You saved drafts but have not published since your last publish (or since another admin published). |
-| **Publish**             | Makes current drafts live for the Customer Portal.                                                  |
-
-**Publish** is enabled when there are unsaved changes or unpublished drafts. Review the preview on desktop and mobile, and check data with **preview customer**, before publishing.
-
-There is no partial publish per block: all draft changes go live together when you publish.
+The Editor saves your changes as a draft while you work. To make them live, check the screens you edited on desktop and mobile, then select **Publish**.
 
 <Warning>
-  If another admin published while you were editing, you may see a stale-datamessage. Refresh and re-apply your changes if needed.
+  **Publish** makes every draft live at once: all pages, overlays, workflow steps, global styles and translations, including changes saved by other admins. You can't publish a single block or page.
 </Warning>
 
-## Tips
-
-1. Use **preview customer** to verify renewal dates, [Upsells](/upsells), and notification banners with real data.
-2. Use **presets** on blocks like Subscription notifications, Renewal summary v2, and Upsell to design for edge cases, not only the happy path.
-3. Block order matters for subscriber scanning: header → alerts → renewal → upsell → details. Remove blocks you do not need.
-4. Management options (what subscribers can do in the portal) are still configured in [General settings](/general-settings). The Editor controls layout and presentation.
-
----
+If someone else changes the same content while you're editing, you see **Some content was updated since you opened it**. Select **Refresh**, then check your latest changes and redo any that are missing.
 
 ## Custom blocks (for developers)
 
-Merchants can extend the portal with **custom blocks** built by a development team or agency. Custom blocks appear in the Editor under **My blocks** after they are published to your shop.
+If the built-in blocks don't cover what you need, such as a loyalty widget, a calculator or data from another tool, a developer or agency can build a custom block. Once it's published to your store, you add it from **My blocks** and edit it like any other block. The developer decides which settings appear in **Controls**.
 
-### When to use custom blocks
-
-- Brand-specific widgets (loyalty, calculators, third-party embeds)
-- Unique layout or data not covered by built-in Juo blocks
-- Elements injected from external integrations, grouped as **Integrations**
-
-Built-in product features (renewal, upsell, login, workflows) should stay on **Juo Blocks** unless you are intentionally replacing a section with a maintained custom implementation.
-
-### How it works
-
-1. A developer creates a **block theme project** (React or Preact components by default).
-2. Each block defines a name, merchant-editable settings (shown in the Controls tab), a renderer for the Customer Portal, and optional presets and locale files.
-3. The project is **built** and **published** to Juo's block registry for your shop.
-4. The Customer Portal loads the registry alongside built-in blocks; the Editor discovers new blocks automatically.
-
-To learn more about the implementation of custom blocks, please consult our detailed developer documentation here: [Blocks](https://juo.dev/docs/blocks/overview)
+See [Blocks](https://juo.dev/docs/blocks/overview) in the developer docs.

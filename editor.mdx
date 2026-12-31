@@ -21,7 +21,7 @@ The **Editor** is a visual customization tool available for admins and developer
 | ---------------------------- | -------------------------------------------------------------------------------------------- |
 | **Live preview**             | Shows the Customer Portal as subscribers will see it. Click any block to select it.          |
 | **Desktop / mobile toggle**  | Check layout on phone-sized and desktop viewports. On mobile you can reorder blocks independently; use the couple control to make mobile match the desktop order again. |
-| **Page / workflow selector** | Switch between Login, Main subscription page, No subscriptions, workflows, and more.         |
+| **Page / workflow selector** | Switch between Login, Main subscription page, No subscriptions, overlays, workflows, and more. |
 | **Preview customer**         | Pick a real customer so renewal dates, products, and banners reflect real subscription data. |
 | **Right sidebar**            | Edit the selected block or global theme.                                                     |
 | **Publish**                  | Push all saved drafts live.                                                                  |
@@ -59,6 +59,27 @@ By default, the page contains two blocks:
 - **No subscriptions message**: tells the customer they don't have any subscriptions with your store and shows a **Go back to the store** button. The block has no settings.
 
 Add, reorder or remove blocks on this page the same way as on the Main page, then **Publish** to make the changes live.
+
+### Overlays
+
+Overlays are the panels that open over the Customer Portal when a subscriber changes part of a subscription. Select one under **Overlays** in the page selector to design it:
+
+- **Change next billing**: opens when a subscriber changes the renewal date. It starts with the **Renewal date form** block.
+- **Change delivery address**: opens when a subscriber changes the delivery address. It starts with the **Delivery address form** block.
+
+Overlays are listed only when you open the Editor directly, not from **Preview in Editor** in a workflow.
+
+The Editor shows the selected overlay at its real width, without the page behind it, and selects the overlay. The sidebar then lists the overlay's blocks in its composition list:
+
+- **Add**: Click **+** above the list and pick a block, for example to put a banner or a note above the form.
+- **Reorder**: Drag blocks in the list or in the preview.
+- **Remove**: Click the delete icon on the block's row in the list, or delete the block in the preview.
+
+An overlay always keeps at least one block, so its last block has no delete option. The overlay's own close button does nothing in the Editor.
+
+<Warning>
+  You can remove an overlay's form block. The Editor doesn't warn you, and subscribers who open the overlay then see only your other blocks, with no way to make the change. While the form is missing, the add menu of that overlay offers it again. Each form block is offered only in its own overlay.
+</Warning>
 
 ## Built-in blocks
 
@@ -145,6 +166,24 @@ When you use [Workflows](/workflows/workflows-overview) for retention, cancellat
 | Content       | Show content, show confirmation                                                      |
 
 Open a workflow in the builder and click **Preview in Editor** to customize how that step looks to subscribers.
+
+### Add blocks to a workflow step
+
+In the full Editor, you can put your own blocks around a step's action block, for example a banner or a note above a discount offer. Select the workflow in the page selector. The Editor selects the workflow, and the sidebar title shows the workflow's name and the step on screen, for example "Cancellation flow · Offer discount".
+
+The composition list shows the blocks of that step only. To edit another step, pick it in the **Block state** dropdown. Add, reorder and remove blocks the same way as in an [overlay](#overlays): click **+** above the list, drag blocks in the list or the preview, or click the delete icon on a block's row. A step always keeps at least one block.
+
+You can also delete the step's action block, for example to answer the step with a custom block of your own. While the step has no action block, the add menu offers it again under **This step**, with the step's settings.
+
+The add menu offers **Cancellation summary (compact)** only in steps of workflows triggered by `Subscription cancellation requested`.
+
+The Editor shows the step at its real width, without the page behind it. The step's close button does nothing in the Editor.
+
+Blocks you add to a step show in every run of that step once you **Publish**.
+
+<Warning>
+  A step marked as required hides its close button only while it holds its action block. If you delete the action block, subscribers can close the step without answering it, and closing it ends the flow.
+</Warning>
 
 ## Global styles
 

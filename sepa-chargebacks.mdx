@@ -48,5 +48,5 @@ For chargebacks with the reason insufficient funds (AM04), turn on **Enable auto
 Many insufficient-funds chargebacks are temporary, so retries recover part of them without any action from the customer.
 
 <Note>
-  Automatic retries don't apply to payments made through Stripe. For a Stripe chargeback, Juo skips the retries and starts the [recovery flow](#sepa-chargebacks-recovery) right away, so the customer gets the payment link. Your **Revoke payment method** setting decides whether the payment method is revoked.
+  Automatic retries don't apply to payments made through Stripe or Pay. For a Stripe or Pay. chargeback, Juo skips the retries and starts the [recovery flow](#sepa-chargebacks-recovery) right away, so the customer gets the payment link. Your **Revoke payment method** setting decides whether the payment method is revoked.
 </Note>
